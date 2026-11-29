@@ -505,6 +505,16 @@ section{padding-left:16px;padding-right:16px}.hero{padding-left:16px;padding-rig
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.js .rv{opacity:1;translate:none}#snow,.wsn{display:none}}
 </style>
 <style id="motion-gsap">
+/* ═══════════ ИСПРАВЛЕНИЕ БАГА КАРТОЧЕК ═══════════
+   Сайт вставляет в каждую .glass подсветку <i class="spot">, но стили иконок (.pillar i, .ci-i>i …) рисовали её как ещё одну
+   рамку иконки 52×52 (position:relative, border, box-shadow), и при наведении/касании (.glass:hover .spot{opacity:1})
+   над настоящей иконкой появлялась пустая «рамка-призрак». Возвращаем подсветке роль полупрозрачного слоя на всю карточку. */
+html .glass>i.spot{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;
+  display:block!important;border:0!important;box-shadow:none!important;border-radius:inherit!important;font-size:0!important;color:transparent!important;
+  transform:none!important;translate:none!important;scale:none!important;rotate:none!important;animation:none!important;
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(139,233,255,.18),transparent 62%)!important}
+html .glass>i.spot::before,html .glass>i.spot::after{content:none!important;display:none!important}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    MOTION IV · GSAP ScrollTrigger — кинематографичный 3D scroll-scrub
    Работает ТОЛЬКО при html.mo (GSAP загрузился и нет prefers-reduced-motion).
@@ -689,15 +699,22 @@ html.mo .fx-scan.tx-done{-webkit-mask-image:none;mask-image:none}
 html.mo-full .xs{transform:skewY(calc(var(--sv,0)*-.55deg));
   text-shadow:var(--tsb,none),calc(var(--sv,0)*.7px) 0 0 rgba(255,60,110,calc(max(var(--sv,0),var(--sv,0)*-1)*.11)),calc(var(--sv,0)*-.7px) 0 0 rgba(0,220,255,calc(max(var(--sv,0),var(--sv,0)*-1)*.11))}
 
-/* ═══════════ ЭКОНОМИЯ ДЛЯ СЛАБЫХ УСТРОЙСТВ (html.perf-1 / perf-2) ═══════════ */
-html.perf-1 .kbar,html.perf-1 .nav,html.perf-1 .dock,html.perf-1 .mmenu,html.perf-1 .tgo{-webkit-backdrop-filter:none;backdrop-filter:none}
-html.perf-1 .nav,html.perf-1 .nav.scrolled{background:rgba(6,16,40,.94)}
-html.perf-1 .kbar{background:rgba(3,9,23,.96)}
-html.perf-1 .dock{background:rgba(6,16,40,.96)}
-html.perf-1 .mq-t span,html.perf-1 .hero h1 .ln,html.perf-1 .sec-head h2{text-shadow:none}
-html.perf-1 .orb::before{filter:none}
-html.perf-2 .glass{box-shadow:0 8px 18px rgba(0,0,0,.35)}
-html.perf-2 .hero .waves{display:none}
+/* ═══════════ ПАТРУЛЬ: уровни качества (html.pt-3 ULTRA · pt-2 HIGH · pt-1 BALANCED · pt-0 LITE) ═══════════ */
+/* BALANCED и ниже: без дорогого «стекла» (backdrop-filter), без тяжёлых теней текста и свечения */
+html:is(.pt-0,.pt-1) :is(.kbar,.nav,.dock,.mmenu,.tgo){-webkit-backdrop-filter:none;backdrop-filter:none}
+html:is(.pt-0,.pt-1) :is(.nav,.nav.scrolled){background:rgba(6,16,40,.94)}
+html:is(.pt-0,.pt-1) .kbar{background:rgba(3,9,23,.96)}
+html:is(.pt-0,.pt-1) .dock{background:rgba(6,16,40,.96)}
+html:is(.pt-0,.pt-1) :is(.mq-t span,.hero h1 .ln,.sec-head h2){text-shadow:none}
+html:is(.pt-0,.pt-1) .orb::before{filter:none}
+/* LITE: ещё легче */
+html.pt-0 .glass{box-shadow:0 8px 18px rgba(0,0,0,.35)}
+html.pt-0 .hero .waves{display:none}
+/* ULTRA: то, чего нет на слабых устройствах — больше искр и мягкий ореол вокруг кристалла */
+.g3d-s.hi{display:none}
+html.pt-3 .g3d-s.hi{display:block}
+html.pt-3 .g3d::before{content:'';position:absolute;inset:4%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(139,233,255,.17),rgba(165,139,255,.1) 42%,transparent 68%)}
 </style>
 </head>
 <body>
@@ -1383,32 +1400,140 @@ function $$(s,r){return [].slice.call((r||d).querySelectorAll(s))}
 function safe(f){try{return f()}catch(e){if(W.console)console.warn('[motion]',e)}}
 var RM=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ───────────────────────── PERF: стабилизатор для слабых устройств ─────────────────────────
-   tier 0 — полный; 1 — облегчённый (без 3D-наклонов/параллакса/«жидкого» текста/blur, текст ВСЁ РАВНО анимируется);
-   2 — то же + экономные тени/волны. Текстовые анимации и кристалл НИКОГДА не отключаются стабилизатором.
-   Старт по железу + замер FPS во время скролла; выбор запоминается на 3 дня (ключ ng_perf2).          */
-var Perf={tier:0,restart:null};
-function perfSet(n,save){
-  if(n<=Perf.tier)return;Perf.tier=n;
-  root.classList.add('perf-1');if(n>=2)root.classList.add('perf-2');
-  if(save)safe(function(){localStorage.setItem('ng_perf2',JSON.stringify({t:n,ts:Date.now()}))});
-  if(Perf.restart)Perf.restart()}
+/* ═════════════════════════ ПАТРУЛЬ — адаптивная система производительности ═════════════════════════
+   1) Оценка устройства (0–100): ядра, память, GPU (по WebGL-рендереру), плотность пикселей, сеть/экономия трафика,
+      заряд, микро-бенчмарк CPU и замер реальной частоты кадров.
+   2) Уровень: 3 ULTRA (всё + «мощные» эффекты) · 2 HIGH (полный сайт) · 1 BALANCED (без 3D/параллакса/blur) ·
+      0 LITE (текст маской без разрезания на буквы, минимум теней/стекла).
+   3) Постоянный мониторинг кадров: быстро ПОНИЖАЕТ при просадках, медленно ПОВЫШАЕТ при стабильной плавности
+      (с гистерезисом и «потолком», чтобы уровень не дёргался). Профиль помнится 7 дней.
+   4) Патруль сам ведёт классы .low/.ultra штатного определителя сайта (тот слишком грубый) и пересобирает анимации при смене режима.
+   Кристалл и текстовые анимации Патруль НЕ отключает ни на одном уровне.
+   Панель-индикатор: добавьте к адресу ?patrol (или #patrol). Ручной режим: Patrol.force(0..3) / Patrol.force(null). */
+var Patrol=W.Patrol={tier:2,base:2,cap:3,calib:null,score:0,parts:{},fps:0,jank:0,p75:0,battery:false,forced:null,restart:null,log:[],profile:null};
+var PT_NAMES=['LITE','BALANCED','HIGH','ULTRA'];
+var RE_SOFT=/swiftshader|llvmpipe|softpipe|software|basic render|mesa offscreen|microsoft basic/i,
+    RE_WEAK=/mali-?4\d\d|mali-?t\d|mali-g(31|51|52|57)\b|adreno[^0-9]{0,12}(2|3|4|5[0-2])\d\b|powervr|sgx|videocore|vivante|tegra|intel[^,]*(hd|uhd) graphics (2|3|4|5|6)\d{2,3}\b/i,
+    RE_STRONG=/apple (gpu|m\d|a1[2-9])|adreno[^0-9]{0,12}(6[3-9]|[78])\d\b|mali-g(7|8|9)\d|immortalis|xclipse|nvidia|geforce|rtx|gtx|radeon|amd|\barc\b|iris[^,]*xe/i;
+function ptBand(t){return t<=0?0:t===1?1:2}
+function ptClamp(n,a,b){return Math.max(a,Math.min(b,n))}
+/* чистая функция оценки: профиль → {score, parts} (её же проверяют тесты) */
+function ptScore(p){
+  var parts={},c=p.cores||4,m=p.mem,g=p.gpu||'',px=(p.w||1280)*(p.h||800)*Math.pow(p.dpr||1,2),sum=10;
+  parts.cores=c>=12?22:c>=8?20:c>=6?15:c>=4?9:c>=2?3:0;
+  parts.mem=m==null?8:(m>=8?14:m>=4?10:m>=2?4:1);
+  parts.gpu=RE_SOFT.test(g)?-35:RE_WEAK.test(g)?-6:RE_STRONG.test(g)?14:0;
+  parts.px=px>9e6?-8:px>5e6?-4:0;
+  parts.mobile=p.mobile?-4:0;
+  parts.net=p.saveData?-15:/^(slow-2g|2g)$/.test(p.net||'')?-12:p.net==='3g'?-6:0;
+  parts.bench=p.bench==null?10:(p.bench<=5?24:p.bench<=9?18:p.bench<=16?11:p.bench<=30?5:0);
+  parts.frame=p.frame==null?10:(p.frame<=9.5?20:p.frame<=17.8?17:p.frame<=21?11:p.frame<=34?5:0);
+  for(var k in parts)sum+=parts[k];
+  return {score:ptClamp(Math.round(sum),0,100),parts:parts}}
+function ptTier(score,p){var t=score>=78?3:score>=55?2:score>=32?1:0;if(p&&RE_SOFT.test(p.gpu||''))t=Math.min(t,1);return t}
+function gpuName(){
+  var r='';
+  try{var c=d.createElement('canvas'),g=c.getContext('webgl')||c.getContext('experimental-webgl');
+    if(g){var e=g.getExtension('WEBGL_debug_renderer_info');r=String(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)||'');var l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext()}}catch(x){}
+  return r}
+function ptProfile(){
+  var n=W.navigator||{},cn=n.connection||{};
+  return {cores:n.hardwareConcurrency,mem:n.deviceMemory,gpu:gpuName(),dpr:W.devicePixelRatio||1,w:W.innerWidth,h:W.innerHeight,
+    mobile:/Mobi|Android|iPhone|iPad/i.test(n.userAgent||'')||TOUCHQ,saveData:!!cn.saveData,net:cn.effectiveType||'',bench:null,frame:null}}
+var TOUCHQ=!!(W.matchMedia&&W.matchMedia('(pointer: coarse)').matches);
+/* микро-бенчмарк CPU: минимум из трёх прогонов (мс) */
+function ptBench(){
+  var best=1e9;
+  for(var r=0;r<3;r++){var t0=performance.now(),x=0,a=[];for(var i=1;i<300000;i++){x+=Math.sqrt(i)*Math.sin(i);if(i%64===0)a.push(x)}best=Math.min(best,performance.now()-t0+(a.length>1e9?1:0))}
+  return best}
+/* медианный интервал кадра (мс) за ~40 кадров */
+function ptFrames(cb){
+  var n=0,last=0,ds=[];
+  (function f(t){if(d.hidden){last=0;n=0;ds=[];return setTimeout(function(){requestAnimationFrame(f)},400)}
+    if(last)ds.push(t-last);last=t;
+    if(++n<46)requestAnimationFrame(f);else{ds=ds.slice(6).sort(function(a,b){return a-b});cb(ds[ds.length>>1])}})(performance.now())}
+/* применение уровня: классы html + штатные .low/.ultra сайта (ведёт Патруль) */
+function ptEnforce(){
+  var b=d.body;if(!b)return;var low=Patrol.tier<=1,ul=Patrol.tier<=0;
+  if(b.classList.contains('low')!==low)b.classList.toggle('low',low);
+  if(b.classList.contains('ultra')!==ul)b.classList.toggle('ultra',ul)}
+function ptApply(){
+  for(var i=0;i<4;i++)root.classList.toggle('pt-'+i,i===Patrol.tier);
+  ptEnforce()}
+function ptSave(){safe(function(){localStorage.setItem('ng_patrol',JSON.stringify({t:Patrol.base,cap:Patrol.cap,score:Patrol.score,ts:Date.now()}))})}
+function ptSet(n,why,save){
+  n=ptClamp(n|0,0,3);var eff=(Patrol.battery&&Patrol.forced==null)?Math.min(n,1):n;Patrol.base=n;      /* ручной режим сильнее экономии батареи */
+  if(eff===Patrol.tier){if(save)ptSave();return}
+  var ob=ptBand(Patrol.tier);Patrol.tier=eff;Patrol.log.push([Math.round(performance.now()),eff,why||'']);
+  ptApply();if(save)ptSave();hudUpdate();
+  if(ptBand(eff)!==ob&&Patrol.restart)Patrol.restart()}
+Patrol.force=function(n){
+  if(n==null){Patrol.forced=null;safe(function(){localStorage.removeItem('ng_patrol_force')});ptSet(Patrol.calib==null?Patrol.base:Patrol.calib,'auto',false);return}
+  Patrol.forced=ptClamp(n|0,0,3);safe(function(){localStorage.setItem('ng_patrol_force',String(Patrol.forced))});ptSet(Patrol.forced,'forced',false)};
+/* мониторинг кадров: окно из 90 кадров → оценка → понижение/повышение с гистерезисом */
+var PM={ds:[],last:0,bad:0,good:0,grace:performance.now()+5000,lastUp:-1e9};
+function ptWin(ds){
+  var a=ds.slice().sort(function(x,y){return x-y}),n=a.length,p50=a[n>>1],p75=a[Math.floor(n*.75)],p95=a[Math.min(n-1,Math.floor(n*.95))],
+      jank=a.filter(function(v){return v>34}).length/n,now=performance.now();
+  Patrol.fps=1000/p50;Patrol.jank=jank;Patrol.p75=p75;
+  if(Patrol.forced!=null)return 'forced';
+  if(now<PM.grace)return 'grace';
+  var bad=p75>30||jank>.12||p50>26,good=p75<=19.5&&jank<=.03&&p95<=30;
+  if(bad){PM.good=0;
+    if(++PM.bad>=2){PM.bad=0;PM.grace=now+5000;var ob=Patrol.base;Patrol.cap=Math.min(Patrol.cap,ob-1);ptSet(ob-1,'fps '+Math.round(1000/p50),true);return 'down'}return 'bad'}
+  if(good){PM.bad=0;
+    if(++PM.good>=6&&Patrol.base<Patrol.cap&&now-PM.lastUp>20000){PM.good=0;PM.lastUp=now;PM.grace=now+3000;ptSet(Patrol.base+1,'smooth',true);return 'up'}return 'good'}
+  PM.bad=Math.max(0,PM.bad-1);PM.good=0;return 'ok'}
+Patrol._calc=ptScore;Patrol._tier=ptTier;Patrol._win=ptWin;
+function ptMon(t){
+  if(d.hidden){PM.last=0;PM.ds.length=0}
+  else{if(PM.last){var dt=t-PM.last;if(dt<500)PM.ds.push(dt)}PM.last=t;if(PM.ds.length>=90){var w=PM.ds;PM.ds=[];ptWin(w)}}
+  requestAnimationFrame(ptMon)}
+/* панель-индикатор (только по ?patrol / #patrol / ng_patrol_hud=1) */
+var HUD=null;
+function hudUpdate(){
+  if(!HUD)return;var P=Patrol,pr=P.profile||{};
+  HUD.l1.textContent='🛡 ПАТРУЛЬ · '+PT_NAMES[P.tier]+' ('+P.tier+')'+(P.forced!=null?' · ручной':'')+(P.battery?' · батарея':'');
+  HUD.l2.textContent='score '+P.score+' · '+(P.fps?Math.round(P.fps):'—')+' fps · jank '+Math.round(P.jank*100)+'%';
+  HUD.l3.textContent=(pr.cores||'?')+' ядер · '+(pr.mem!=null?pr.mem+' ГБ':'? ГБ')+' · bench '+(pr.bench!=null?pr.bench.toFixed(1)+' мс':'…')+' · кадр '+(pr.frame!=null?pr.frame.toFixed(1)+' мс':'…');
+  HUD.l4.textContent=(pr.gpu||'GPU ?').slice(0,48)}
+function hudInit(){
+  if(HUD||!d.body)return;
+  var h=d.createElement('div');h.id='patrol-hud';
+  h.style.cssText='position:fixed;left:10px;bottom:10px;z-index:2147483000;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#d8f4ff;background:rgba(4,10,26,.94);border:1px solid rgba(139,233,255,.4);border-radius:12px;padding:8px 10px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.5)';
+  function line(){var e=d.createElement('div');h.appendChild(e);return e}
+  var l1=line(),l2=line(),l3=line(),l4=line(),bar=line();l1.style.fontWeight='700';l4.style.opacity='.7';bar.style.marginTop='6px';
+  [['−',function(){Patrol.force(Math.max(0,Patrol.tier-1))}],['АВТО',function(){Patrol.force(null)}],['+',function(){Patrol.force(Math.min(3,Patrol.tier+1))}]].forEach(function(b){
+    var x=d.createElement('button');x.type='button';x.textContent=b[0];x.style.cssText='margin-right:6px;padding:3px 10px;border-radius:8px;border:1px solid rgba(139,233,255,.4);background:rgba(139,233,255,.1);color:#d8f4ff;font:inherit;cursor:pointer';x.onclick=b[1];bar.appendChild(x)});
+  d.body.appendChild(h);HUD={el:h,l1:l1,l2:l2,l3:l3,l4:l4};hudUpdate();setInterval(hudUpdate,600)}
+Patrol.hud=hudInit;
 (function(){
-  var nav=W.navigator||{},cn=nav.connection||{},t0=0;
-  safe(function(){var s=JSON.parse(localStorage.getItem('ng_perf2')||'null');if(s&&Date.now()-s.ts<2.592e8)t0=Math.min(2,s.t|0)});
-  if(!t0&&((nav.hardwareConcurrency&&nav.hardwareConcurrency<=2)||(nav.deviceMemory&&nav.deviceMemory<=2)||cn.saveData))t0=1;
-  if(t0)perfSet(t0,false);
-  var P={last:0,n:0,sum:0,bad:0,run:false,at:0,grace:performance.now()+5000};
-  function samp(t){
-    if(Perf.tier>=2||d.hidden){P.run=false;return}
-    if(t-P.at>350){P.run=false;P.n=0;P.sum=0;return}           /* остановились — не меряем */
-    if(P.last&&t>P.grace){P.n++;P.sum+=Math.min(t-P.last,120);
-      if(P.n>=36){var avg=P.sum/P.n;P.n=0;P.sum=0;
-        if(avg>34){if(++P.bad>=3){P.bad=0;P.grace=performance.now()+3500;perfSet(Perf.tier+1,true)}}else P.bad=Math.max(0,P.bad-1)}}
-    P.last=t;requestAnimationFrame(samp)}
-  var lock=0;safe(function(){lock=localStorage.getItem('ng_perf_lock')==='1'});     /* отладка: ng_perf_lock=1 отключает авто-замер */
-  if(!lock)W.addEventListener('scroll',function(){P.at=performance.now();if(!P.run){P.run=true;P.last=0;requestAnimationFrame(samp)}},{passive:true})
+  var n=W.navigator||{},prof=Patrol.profile=ptProfile(),saved=null,force=null,lock=safeGet('ng_patrol_lock')==='1'||safeGet('ng_perf_lock')==='1';   /* lock=1: отладка — без калибровки и реальных замеров */
+  safe(function(){var s=JSON.parse(localStorage.getItem('ng_patrol')||'null');if(s&&Date.now()-s.ts<6.048e8)saved=s});
+  safe(function(){var f=localStorage.getItem('ng_patrol_force');if(f!=null&&f!=='')force=ptClamp(parseInt(f,10)||0,0,3)});
+  /* мгновенная прикидка до калибровки (чтобы первая сборка анимаций сразу была в нужном режиме) */
+  var r0=ptScore(prof);Patrol.score=r0.score;Patrol.parts=r0.parts;
+  var t0=saved?saved.t:ptTier(r0.score-8,prof);
+  Patrol.base=t0;Patrol.cap=saved?Math.min(3,saved.cap):Math.min(3,t0+1);Patrol.tier=t0;
+  if(force!=null){Patrol.forced=force;Patrol.base=Patrol.tier=force}
+  ptApply();
+  /* калибровка после загрузки: бенчмарк CPU + реальная частота кадров */
+  function calib(){
+    prof.bench=ptBench();
+    ptFrames(function(fm){
+      prof.frame=fm;var r=ptScore(prof);Patrol.score=r.score;Patrol.parts=r.parts;
+      var t=ptTier(r.score,prof);Patrol.calib=t;if(!saved||t<Patrol.cap)Patrol.cap=Math.min(3,t+1);
+      if(Patrol.forced==null)ptSet(t,'calibration',true);hudUpdate()})}
+  function go(){if('requestIdleCallback' in W)requestIdleCallback(calib,{timeout:2500});else setTimeout(calib,600)}
+  if(!lock){if(d.readyState==='complete')setTimeout(go,900);else W.addEventListener('load',function(){setTimeout(go,900)});
+    requestAnimationFrame(ptMon)}
+  /* заряд: при <20% и без зарядки — не выше BALANCED */
+  if(n.getBattery)safe(function(){n.getBattery().then(function(b){function upd(){var low=!b.charging&&b.level<.2;if(low!==Patrol.battery){Patrol.battery=low;ptSet(Patrol.base,low?'battery':'battery ok',false)}}upd();b.addEventListener('levelchange',upd);b.addEventListener('chargingchange',upd)})});
+  /* штатный определитель сайта (грубый) ставит .low/.ultra по своему замеру — Патруль возвращает класс в соответствие своему уровню */
+  if('MutationObserver' in W&&d.body)new MutationObserver(ptEnforce).observe(d.body,{attributes:true,attributeFilter:['class']});
+  if(/[?&#]patrol/i.test(W.location.href)||safeGet('ng_patrol_hud')==='1')(d.body?hudInit():W.addEventListener('DOMContentLoaded',hudInit))
 })();
+function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 
 /* ───────────────────────── Cards3D: нажатие по углу «продавливает», перетаскивание вращает ─────────────────────────
    Вращение мягко упирается в ±LX/±LY° (tanh) — обратная сторона недостижима; после отпускания пружина с лёгким овершутом.
@@ -1418,7 +1543,8 @@ if(!RM)(function(){
   function st(el){return el.__g||(el.__g={el:el,rx:0,ry:0,dz:0,sc:1,vx:0,vy:0,vz:0,vs:0,tx:0,ty:0,tz:0,ts:1,px:0,py:0,spot:null,down:false,moved:false,eng:false,id:0,x0:0,y0:0,w:1,h:1,l:0,t:0,timer:0,touch:false,sup:false})}
   function wake(S){if(act.indexOf(S)<0)act.push(S);if(!raf){lt=performance.now();raf=requestAnimationFrame(tick)}}
   function spot(S,x,y){
-    if(!S.spot){S.spot=d.createElement('i');S.spot.className='gp-spot';S.spot.setAttribute('aria-hidden','true');S.el.insertBefore(S.spot,S.el.firstChild)}
+    if(!S.spot){S.spot=d.createElement('gp-spot');S.spot.className='gp-spot';   /* свой тег: стили сайта вида .pillar i / .ci-i>i его не затрагивают */
+    S.spot.setAttribute('aria-hidden','true');S.el.insertBefore(S.spot,S.el.firstChild)}
     S.spot.style.setProperty('--gpx',(x-S.l).toFixed(0)+'px');S.spot.style.setProperty('--gpy',(y-S.t).toFixed(0)+'px');S.spot.style.setProperty('--gpo','1')}
   function engage(S,x,y){
     if(S.eng)return;S.eng=true;
@@ -1481,7 +1607,9 @@ var gsap=W.gsap,ST=W.ScrollTrigger;
 try{gsap.registerPlugin(ST);ST.config({ignoreMobileResize:true,limitCallbacks:true})}catch(e){return}
 
 function topOf(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
-function maxS(){return Math.max(0,root.scrollHeight-W.innerHeight)}
+var TOUCH=!!(W.matchMedia&&W.matchMedia('(pointer: coarse)').matches);
+/* на сенсорных адресная строка прячется/показывается без refresh → запас, чтобы последние блоки гарантированно доезжали до 100% */
+function maxS(){return Math.max(0,root.scrollHeight-W.innerHeight-(TOUCH?150:24))}
 function rowIdx(el){var t=el.offsetTop,k=0;for(var s=el.parentNode.firstElementChild;s&&s!==el;s=s.nextElementSibling){if(s.classList.contains('rv')&&Math.abs(s.offsetTop-t)<8)k++}return k}
 /* диапазон скролла для элемента: start = top − vh·a, end = (top|bottom) − vh·b; всегда достижим и ≥70px */
 function span(el,a,b,wh,k){var vh=W.innerHeight,m=maxS(),t=topOf(el),s=t-vh*(a-(k||0)*.045),e=t+(wh?el.offsetHeight:0)-vh*b;
@@ -1587,6 +1715,7 @@ function planText(full){
         else if(mode==='c'){cont.__dec=cont.__dec||[];if(DEC.indexOf(cont)<0)DEC.push(cont);cont.__dec.push(t)}
         if(ia)(ia.__hd=ia.__hd||[]).push(t)});
       return}
+    if(Patrol.tier<=0){el.classList.add('fx-scan');TXI.scan++;return}      /* LITE: текст проявляется маской, без разрезания на слова и буквы */
     var sec=el.closest('section,footer,#kbar,#nav,#dock,#mmenu,#tgo'),sid=!sec?'ui':sec.tagName==='FOOTER'?'footer':(sec.id&&SECFX[sec.id]?sec.id:'ui'),
         fx=head?((hc++%2)?'flip':'slice'):(SECFX[sid]||'fill');
     if(!full){if(fx==='flip'||fx==='slice')fx='rise';if(fx==='focus')fx='fill'}
@@ -1619,7 +1748,7 @@ function runDec(t){
   function mv(e){if(e.pointerType!=='mouse'||!root.classList.contains('mo-full'))return;L.mx=e.clientX;L.my=e.clientY;L.calm=0;if(!L.raf){L.lt=performance.now();L.raf=requestAnimationFrame(tick)}}
   function tick(now){
     L.raf=0;
-    var dt=Math.min(.1,Math.max(.001,(now-L.lt)/1000||.016)),k=1-Math.pow(.78,dt*60);L.lt=now;
+    var dt=Math.min(.1,Math.max(.001,(now-L.lt)/1000||.016)),k=1-Math.pow(.78,dt*60),R=Patrol.tier>=3?150:120;L.lt=now;
     var el=d.elementFromPoint(L.mx,L.my),blk=el&&el.closest?el.closest('.fx-fill,.fx-slice,.fx-flip,.fx-rise,.fx-wave,.fx-focus'):null;
     if(blk&&blk.closest('.glass.gp'))blk=null;
     if(blk!==L.blk){L.blk=blk;if(blk){blk.__lw=[].slice.call(blk.querySelectorAll('.tw'));blk.__lw.forEach(function(w){if(L.act.indexOf(w)<0)L.act.push(w)})}}
@@ -1673,8 +1802,8 @@ function Crystal(orb){
     o.appendChild(e)});
   /* искры на сфере (детерминированно) */
   var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
-  for(var i=0;i<16;i++){var u=rnd()*2-1,t=rnd()*6.283,rr=Math.sqrt(1-u*u),rad=1.08+rnd()*.55,z=2+rnd()*3,s=d.createElement('i');
-    s.className='g3d-s';s.style.cssText='width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;margin:'+(-z/2).toFixed(1)+'px 0 0 '+(-z/2).toFixed(1)+'px;--c:'+(rnd()<.35?'#ffd88a':'#cfeeff');
+  for(var i=0;i<34;i++){var u=rnd()*2-1,t=rnd()*6.283,rr=Math.sqrt(1-u*u),rad=1.08+rnd()*.55,z=2+rnd()*3,s=d.createElement('i');
+    s.className='g3d-s'+(i>=16?' hi':'');s.style.cssText='width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;margin:'+(-z/2).toFixed(1)+'px 0 0 '+(-z/2).toFixed(1)+'px;--c:'+(rnd()<.35?'#ffd88a':'#cfeeff');
     o.appendChild(s);sparks.push({el:s,p:[rr*Math.cos(t)*rad,u*rad,rr*Math.sin(t)*rad]})}
   var cross=orb.querySelector('i');orb.insertBefore(g,cross||null);
 
@@ -1732,8 +1861,8 @@ function prepare(){
   $$('#kbar,#nav,#dock,#mmenu,#tgo').forEach(function(el){el.classList.add('mo-t')})}
 
 function build(full){
-  var lean=Perf.tier>=1;if(lean)full=false;      /* tier>=1: без 3D/параллакса, но текст анимируется всегда */
-  var SC=full?.8:.35;
+  var T=Patrol.tier,lean=T<=1;if(T<=1)full=false;      /* BALANCED/LITE: без 3D/параллакса, но текст анимируется всегда */
+  var SC=full?(T>=3?.9:.8):(T<=0?.25:.35);
   root.classList.add('mo',full?'mo-full':'mo-lite');
   prepare();
   var hero=d.getElementById('home');
@@ -1742,7 +1871,7 @@ function build(full){
   /* личный scrub-триггер КАЖДОГО текстового блока: анимация идёт, когда до блока долистали (и строго назад при прокрутке вверх) */
   function txTriggers(){
     PLAN.forEach(function(P){
-      if(P.mode!=='own')return;var el=P.el,a=P.fill?.9:.94,b=P.fill?.5:.6;
+      if(P.mode!=='own')return;var el=P.el,a=P.fill?.96:.98,b=P.fill?.66:.8;     /* текст дорисовывается, когда его низ на ~80% высоты экрана — не «застревает» на полпути */
       gsap.fromTo(el,{'--tx':0},{'--tx':1,ease:'none',
         scrollTrigger:{trigger:el,start:function(){return span(el,a,b,1)[0]},end:function(){return span(el,a,b,1)[1]},scrub:SC},
         onUpdate:function(){var p=this.progress();el.classList.toggle('tx-done',p>=1);el.classList.toggle('fx-act',p>0&&p<1);if(P.dec)decodeOwn(el)}});
@@ -1776,7 +1905,7 @@ function build(full){
 
   /* 4 · 3D-появление всех карточек/блоков (scrub, реверс бесплатно) */
   function reveal(el,o){
-    o=o||{};var a=o.a==null?.95:o.a,b=o.b==null?.58:o.b;
+    o=o||{};var a=o.a==null?.95:o.a,b=o.b==null?.66:o.b;
     gsap.fromTo(el,{'--rp':0},{'--rp':1,ease:'power3.out',duration:1,
       scrollTrigger:{trigger:el,start:function(){return span(el,a,b,0,o.stg?rowIdx(el):0)[0]},end:function(){return span(el,a,b,0,o.stg?rowIdx(el):0)[1]},scrub:SC,
         onToggle:function(s){el.classList.toggle('mo-act',s.isActive)}},
@@ -1786,9 +1915,9 @@ function build(full){
     $$('.rv').forEach(function(el){
       if(hero&&hero.contains(el))return;
       var o={};if(el.parentNode.classList.contains('stg'))o.stg=1;
-      if(el.classList.contains('sec-head')){o.a=.92;o.b=.5}
+      if(el.classList.contains('sec-head')){o.a=.93;o.b=.58}
       reveal(el,o)});
-    $$('.mo-r').forEach(function(el){reveal(el,{a:.98,b:.66})});
+    $$('.mo-r').forEach(function(el){reveal(el,{a:.99,b:.78})});
     if(full){$$('.rv,.mo-r').forEach(function(el){el.parentNode.classList.add('mo-p')});
       var hi=d.querySelector('.hero-in');if(hi)hi.classList.add('mo-p')}});
 
@@ -1859,8 +1988,9 @@ function startMotion(){
   mm=gsap.matchMedia();
   mm.add(CONDS,function(ctx){if(!ctx.conditions.full&&!ctx.conditions.lite)return;return build(!!ctx.conditions.full)})}
 function stopMotion(){if(mm){safe(function(){mm.revert()});mm=null}}
-Perf.restart=function(){stopMotion();startMotion();refreshSoon()};   /* смена уровня → пересборка без повтора входа hero */
-startMotion();
+Patrol.restart=function(){stopMotion();startMotion();refreshSoon()};   /* смена режима → пересборка без повтора входа hero */
+/* первую сборку откладываем на «простой» браузера: первый кадр не задерживается даже на слабых устройствах */
+if('requestIdleCallback' in W)requestIdleCallback(startMotion,{timeout:450});else setTimeout(startMotion,40);
 })();
 </script>
 </body>
