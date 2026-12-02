@@ -715,6 +715,22 @@ html.pt-0 .hero .waves{display:none}
 html.pt-3 .g3d-s.hi{display:block}
 html.pt-3 .g3d::before{content:'';position:absolute;inset:4%;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle at 50% 50%,rgba(139,233,255,.17),rgba(165,139,255,.1) 42%,transparent 68%)}
+
+/* ═══════════ РЕЖИМ «СЛОВА» (планшеты и средние устройства): без букв, только слова — в разы меньше узлов ═══════════ */
+html.mo .fx-words .tw{opacity:var(--wp)}
+html.mo .fx-words.fx-fill .tw{opacity:calc(.2 + .8*var(--wp))}
+/* ═══════════ РЕЖИМ СКРОЛЛА (html.sc): на время прокрутки декор замирает ═══════════ */
+#snow{transition:opacity .4s ease}
+html.sc #snow{opacity:0}
+html.sc :is(.kbar,.nav,.dock,.mmenu,.tgo){-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ═══════════ «ЛЁГКИЙ ДЕКОР» (html.ld — все уровни ниже ULTRA и все сенсорные устройства) ═══════════
+   Аврора — три огромных слоя с filter:blur(34px), постоянно анимируемых: это самое дорогое на кадре (на экране 2304×1440 особенно).
+   Вид тот же, но размытие заменено мягкими радиальными градиентами — без единого filter. Оригинал сохраняется на ULTRA-десктопе. */
+html.ld .au{filter:none;border-radius:0;opacity:.62}
+html.ld .au.a1{background:radial-gradient(ellipse 34% 62% at 30% 50%,rgba(139,233,255,.34),transparent 74%),radial-gradient(ellipse 34% 62% at 70% 50%,rgba(77,124,255,.30),transparent 74%)}
+html.ld .au.a2{background:radial-gradient(ellipse 34% 62% at 30% 50%,rgba(165,139,255,.30),transparent 74%),radial-gradient(ellipse 34% 62% at 70% 50%,rgba(139,233,255,.22),transparent 74%)}
+html.ld .au.a3{background:radial-gradient(ellipse 34% 62% at 30% 50%,rgba(255,216,138,.14),transparent 74%),radial-gradient(ellipse 34% 62% at 70% 50%,rgba(139,233,255,.20),transparent 74%)}
 </style>
 </head>
 <body>
@@ -1410,7 +1426,7 @@ var RM=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches;
    4) Патруль сам ведёт классы .low/.ultra штатного определителя сайта (тот слишком грубый) и пересобирает анимации при смене режима.
    Кристалл и текстовые анимации Патруль НЕ отключает ни на одном уровне.
    Панель-индикатор: добавьте к адресу ?patrol (или #patrol). Ручной режим: Patrol.force(0..3) / Patrol.force(null). */
-var Patrol=W.Patrol={tier:2,base:2,cap:3,calib:null,score:0,parts:{},fps:0,jank:0,p75:0,battery:false,forced:null,restart:null,log:[],profile:null};
+var Patrol=W.Patrol={tier:2,base:2,cap:3,calib:null,score:0,parts:{},fps:0,jank:0,p75:0,sjank:false,battery:false,forced:null,restart:null,log:[],profile:null};
 var PT_NAMES=['LITE','BALANCED','HIGH','ULTRA'];
 var RE_SOFT=/swiftshader|llvmpipe|softpipe|software|basic render|mesa offscreen|microsoft basic/i,
     RE_WEAK=/mali-?4\d\d|mali-?t\d|mali-g(31|51|52|57)\b|adreno[^0-9]{0,12}(2|3|4|5[0-2])\d\b|powervr|sgx|videocore|vivante|tegra|intel[^,]*(hd|uhd) graphics (2|3|4|5|6)\d{2,3}\b/i,
@@ -1430,7 +1446,7 @@ function ptScore(p){
   parts.frame=p.frame==null?10:(p.frame<=9.5?20:p.frame<=17.8?17:p.frame<=21?11:p.frame<=34?5:0);
   for(var k in parts)sum+=parts[k];
   return {score:ptClamp(Math.round(sum),0,100),parts:parts}}
-function ptTier(score,p){var t=score>=78?3:score>=55?2:score>=32?1:0;if(p&&RE_SOFT.test(p.gpu||''))t=Math.min(t,1);return t}
+function ptTier(score,p){var t=score>=78?3:score>=55?2:score>=32?1:0;if(p&&RE_SOFT.test(p.gpu||''))t=Math.min(t,1);if(p&&p.mobile)t=Math.min(t,2);return t}      /* ULTRA — только для настольных; планшеты/телефоны максимум HIGH */
 function gpuName(){
   var r='';
   try{var c=d.createElement('canvas'),g=c.getContext('webgl')||c.getContext('experimental-webgl');
@@ -1454,11 +1470,12 @@ function ptFrames(cb){
     if(++n<46)requestAnimationFrame(f);else{ds=ds.slice(6).sort(function(a,b){return a-b});cb(ds[ds.length>>1])}})(performance.now())}
 /* применение уровня: классы html + штатные .low/.ultra сайта (ведёт Патруль) */
 function ptEnforce(){
-  var b=d.body;if(!b)return;var low=Patrol.tier<=1,ul=Patrol.tier<=0;
+  var b=d.body;if(!b)return;var low=Patrol.tier<=0,ul=Patrol.tier<=0;      /* штатные .low/.ultra (прячут декор) — только на самом слабом уровне: ниже ULTRA декор остаётся, но дешёвый (html.ld) */
   if(b.classList.contains('low')!==low)b.classList.toggle('low',low);
   if(b.classList.contains('ultra')!==ul)b.classList.toggle('ultra',ul)}
 function ptApply(){
   for(var i=0;i<4;i++)root.classList.toggle('pt-'+i,i===Patrol.tier);
+  root.classList.add('ld');      /* «лёгкий декор»: аврора без filter:blur — на ВСЕХ уровнях (вид тот же, а стоимость кадра в разы ниже) */
   ptEnforce()}
 function ptSave(){safe(function(){localStorage.setItem('ng_patrol',JSON.stringify({t:Patrol.base,cap:Patrol.cap,score:Patrol.score,ts:Date.now()}))})}
 function ptSet(n,why,save){
@@ -1471,14 +1488,16 @@ Patrol.force=function(n){
   if(n==null){Patrol.forced=null;safe(function(){localStorage.removeItem('ng_patrol_force')});ptSet(Patrol.calib==null?Patrol.base:Patrol.calib,'auto',false);return}
   Patrol.forced=ptClamp(n|0,0,3);safe(function(){localStorage.setItem('ng_patrol_force',String(Patrol.forced))});ptSet(Patrol.forced,'forced',false)};
 /* мониторинг кадров: окно из 90 кадров → оценка → понижение/повышение с гистерезисом */
-var PM={ds:[],last:0,bad:0,good:0,grace:performance.now()+5000,lastUp:-1e9};
-function ptWin(ds){
+var PM={ds:[],sd:[],last:0,sa:0,bad:0,good:0,grace:performance.now()+5000,lastUp:-1e9};
+function ptWin(ds,kind){
   var a=ds.slice().sort(function(x,y){return x-y}),n=a.length,p50=a[n>>1],p75=a[Math.floor(n*.75)],p95=a[Math.min(n-1,Math.floor(n*.95))],
       jank=a.filter(function(v){return v>34}).length/n,now=performance.now();
   Patrol.fps=1000/p50;Patrol.jank=jank;Patrol.p75=p75;
   if(Patrol.forced!=null)return 'forced';
   if(now<PM.grace)return 'grace';
-  var bad=p75>30||jank>.12||p50>26,good=p75<=19.5&&jank<=.03&&p95<=30;
+  /* окна ВО ВРЕМЯ СКРОЛЛА строже: именно там лаги видны глазом */
+  var sc=kind==='scroll';if(sc)Patrol.sjank=p75>19.5||jank>.05;      /* ← для «режима скролла» */
+  var bad=sc?(p75>25||jank>.10||p50>22):(p75>30||jank>.12||p50>26),good=sc?(p75<=19.5&&jank<=.04&&p95<=28):(p75<=19.5&&jank<=.03&&p95<=30);
   if(bad){PM.good=0;
     if(++PM.bad>=2){PM.bad=0;PM.grace=now+5000;var ob=Patrol.base;Patrol.cap=Math.min(Patrol.cap,ob-1);ptSet(ob-1,'fps '+Math.round(1000/p50),true);return 'down'}return 'bad'}
   if(good){PM.bad=0;
@@ -1486,9 +1505,13 @@ function ptWin(ds){
   PM.bad=Math.max(0,PM.bad-1);PM.good=0;return 'ok'}
 Patrol._calc=ptScore;Patrol._tier=ptTier;Patrol._win=ptWin;
 function ptMon(t){
-  if(d.hidden){PM.last=0;PM.ds.length=0}
-  else{if(PM.last){var dt=t-PM.last;if(dt<500)PM.ds.push(dt)}PM.last=t;if(PM.ds.length>=90){var w=PM.ds;PM.ds=[];ptWin(w)}}
+  if(d.hidden){PM.last=0;PM.ds.length=0;PM.sd.length=0}
+  else{
+    if(PM.last){var dt=t-PM.last;if(dt<500){if(t-PM.sa<250)PM.sd.push(dt);else PM.ds.push(dt)}}PM.last=t;
+    if(PM.sd.length>=40){var w1=PM.sd;PM.sd=[];ptWin(w1,'scroll')}
+    if(PM.ds.length>=90){var w2=PM.ds;PM.ds=[];ptWin(w2,'idle')}}
   requestAnimationFrame(ptMon)}
+W.addEventListener('scroll',function(){PM.sa=performance.now()},{passive:true});
 /* панель-индикатор (только по ?patrol / #patrol / ng_patrol_hud=1) */
 var HUD=null;
 function hudUpdate(){
@@ -1534,6 +1557,21 @@ Patrol.hud=hudInit;
   if(/[?&#]patrol/i.test(W.location.href)||safeGet('ng_patrol_hud')==='1')(d.body?hudInit():W.addEventListener('DOMContentLoaded',hudInit))
 })();
 function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+/* ───────────────────────── РЕЖИМ СКРОЛЛА: пока вы крутите страницу, декор замирает ─────────────────────────
+   Замеры показали: непрерывные CSS-анимации, снег, аврора и стеклянное размытие — самая дорогая часть кадра при прокрутке.
+   Поэтому на время скролла (+160 мс) анимации ставятся на паузу, снег гаснет, у панелей снимается размытие стекла;
+   потом всё возвращается. Кристалл НЕ трогаем. Работает на сенсорных и на уровнях ниже ULTRA (мощный десктоп остаётся как есть). */
+(function(){
+  var paused=[],on=false,t=0;
+  function enabled(){return TOUCHQ||Patrol.tier<=2||Patrol.sjank}      /* на ULTRA-десктопе включается, только если Патруль видит тяжёлые кадры именно при скролле */
+  function start(){
+    if(on||!enabled())return;on=true;root.classList.add('sc');
+    try{paused=d.getAnimations().filter(function(a){return a.playState==='running'&&a.animationName!==undefined&&!(a.effect&&a.effect.target&&a.effect.target.closest&&a.effect.target.closest('.g3d'))});
+      paused.forEach(function(a){a.pause()})}catch(e){paused=[]}}
+  function end(){on=false;root.classList.remove('sc');paused.forEach(function(a){try{a.play()}catch(e){}});paused=[]}
+  W.addEventListener('scroll',function(){start();clearTimeout(t);t=setTimeout(end,220)},{passive:true})
+})();
 
 /* ───────────────────────── Cards3D: нажатие по углу «продавливает», перетаскивание вращает ─────────────────────────
    Вращение мягко упирается в ±LX/±LY° (tanh) — обратная сторона недостижима; после отпускания пружина с лёгким овершутом.
@@ -1598,7 +1636,9 @@ if(!RM)(function(){
   if(RM)return;var hero=d.getElementById('home'),orb=hero&&hero.querySelector('.orb'),cr=null;
   if(!orb)return;
   safe(function(){cr=Crystal(orb)});
-  if(cr)W.addEventListener('scroll',function(){cr.setGP(Math.max(0,Math.min(1,(W.pageYOffset||0)/((hero.offsetHeight||1)))))},{passive:true})
+  /* высоту hero кэшируем: чтение offsetHeight в каждом scroll-событии вызывало принудительную раскладку (главный источник лагов) */
+  var hh=1;function mh(){hh=hero.offsetHeight||1}mh();W.addEventListener('resize',mh);W.addEventListener('load',mh);
+  if(cr)W.addEventListener('scroll',function(){cr.setGP(Math.max(0,Math.min(1,(W.pageYOffset||0)/hh)))},{passive:true})
 })();
 
 /* ───────────────────────── GSAP-слой (scroll-scrub) ───────────────────────── */
@@ -1660,14 +1700,15 @@ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g
 var SPLIT=[],DEC=[],PLAN=[],PEND=[],TXI={orph:[],decode:0,words:0,letters:0,scan:0},LAZY=null;
 function letters(word,cc){var ch=Array.from(word),s='';for(var k=0;k<ch.length;k++)s+='<span class="tc" style="--c:'+(cc.n++)+'">'+esc(ch[k])+'</span>';return s}
 /* разбиваем блок на слова и БУКВЫ (slice: вторая копия слова = верхняя половинка) */
-function splitNodes(E,cls){
+function txMode(full){var t=Patrol.tier;return t<=1?'mask':(full&&t>=2)?'letters':'words'}      /* mask — маска без спанов · words — слова · letters — слова + буквы (только мощные настольные) */
+function splitNodes(E,cls,mode){
   var el=E.el;if(el.__orig!=null)return;
   el.__orig=el.innerHTML;var wi=0,cc={n:0},slice=cls==='fx-slice';
   E.nodes.forEach(function(t){
     if(!t.parentNode)return;
     var html=t.nodeValue.split(/(\s+)/).map(function(p){
       if(!p)return '';if(/^\s+$/.test(p))return p;
-      var L=letters(p,cc);
+      var L=mode==='words'?esc(p):letters(p,cc);
       return '<span class="tw" style="--w:'+(wi++)+'"><span class="twi">'+L+'</span>'+(slice?'<span class="twt" aria-hidden="true">'+L+'</span>':'')+'</span>'}).join('');
     var tmp=d.createElement('span');tmp.innerHTML=html;
     while(tmp.firstChild)t.parentNode.insertBefore(tmp.firstChild,t);t.parentNode.removeChild(t)});
@@ -1683,10 +1724,10 @@ function unsplitAll(){
 /* лениво режем на буквы блоки, которые подъезжают к экрану (экономия при загрузке и на слабых устройствах) */
 function startLazy(){
   if(!PEND.length)return;
-  if(!('IntersectionObserver' in W)){PEND.forEach(function(P){splitNodes(P.E,P.cls)});PEND=[];return}
+  if(!('IntersectionObserver' in W)){PEND.forEach(function(P){splitNodes(P.E,P.cls,P.mode)});PEND=[];return}
   LAZY=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;var P=e.target.__pend;LAZY.unobserve(e.target);
-    if(P&&!P.done){P.done=1;safe(function(){splitNodes(P.E,P.cls)})}})},{rootMargin:'200% 0px 200% 0px'});
+    if(P&&!P.done){P.done=1;safe(function(){splitNodes(P.E,P.cls,P.mode)})}})},{rootMargin:'200% 0px 200% 0px'});
   PEND.forEach(function(P){P.E.el.__pend=P;LAZY.observe(P.E.el)})}
 /* собираем текстовые блоки и раздаём эффекты (измеряем в покое, ДО твинов) */
 function planText(full){
@@ -1715,13 +1756,14 @@ function planText(full){
         else if(mode==='c'){cont.__dec=cont.__dec||[];if(DEC.indexOf(cont)<0)DEC.push(cont);cont.__dec.push(t)}
         if(ia)(ia.__hd=ia.__hd||[]).push(t)});
       return}
-    if(Patrol.tier<=0){el.classList.add('fx-scan');TXI.scan++;return}      /* LITE: текст проявляется маской, без разрезания на слова и буквы */
+    var tm=txMode(full);
+    if(tm==='mask'){el.classList.add('fx-scan');TXI.scan++;return}      /* BALANCED/LITE: текст проявляется маской — без разрезания на слова и буквы */
     var sec=el.closest('section,footer,#kbar,#nav,#dock,#mmenu,#tgo'),sid=!sec?'ui':sec.tagName==='FOOTER'?'footer':(sec.id&&SECFX[sec.id]?sec.id:'ui'),
         fx=head?((hc++%2)?'flip':'slice'):(SECFX[sid]||'fill');
     if(!full){if(fx==='flip'||fx==='slice')fx='rise';if(fx==='focus')fx='fill'}
     P.fill=(fx==='fill');
     if(fx==='scan'){el.classList.add('fx-scan');TXI.scan++;return}
-    el.classList.add('fx-'+fx);PEND.push({E:E,cls:'fx-'+fx})});
+    el.classList.add('fx-'+fx);if(tm==='words')el.classList.add('fx-words');PEND.push({E:E,cls:'fx-'+fx,mode:tm})});
   startLazy()}
 /* ячейки «готово» для hover/смены раздела */
 function ready(x){
@@ -1827,9 +1869,9 @@ function Crystal(orb){
     return [x,y,z]}
   function shade(rx,ry,rz){faces.forEach(function(F){var n=rot(F.n,rx*D,ry*D,rz*D),dl=n[0]*L[0]+n[1]*L[1]+n[2]*L[2],
     a=.07+.48*Math.max(0,dl)+(n[2]>0?.06:0);F.el.style.setProperty('--a',Math.min(.6,a).toFixed(3))})}
-  function apply(){var rx=S.rx+S.gps*40,ry=S.ry+S.gps*260,rz=S.rz+S.gps*35;
+  function apply(sh){var rx=S.rx+S.gps*40,ry=S.ry+S.gps*260,rz=S.rz+S.gps*35;
     o.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg)';
-    g.style.scale=(1+S.gps*.14).toFixed(3);shade(rx,ry,rz)}
+    g.style.scale=(1+S.gps*.14).toFixed(3);if(sh!==false)shade(rx,ry,rz)}
   function frame(t){
     S.raf=0;if(!S.vis||d.hidden)return;S.raf=requestAnimationFrame(frame);
     var dt=Math.min(.05,Math.max(.001,(t-S.lt)/1000));S.lt=t;
@@ -1838,7 +1880,7 @@ function Crystal(orb){
       S.ry+=S.wy*dt;S.rx+=S.wx*dt;
       var k=1-Math.exp(-dt*1.4);S.wy+=(12-S.wy)*k;S.wx+=(0-S.wx)*k*2;
       var T=-14+Math.sin(t/2600)*8,df=(((T-S.rx)%360)+540)%360-180;S.rx+=df*(1-Math.exp(-dt*.7))}
-    apply()}
+    S.n=(S.n||0)+1;apply(S.drag||S.n%3===0)}      /* физика и поворот — каждый кадр; подсветка граней (8 записей стилей) — каждый 3-й */
   function kick(){if(!S.raf&&S.vis&&!d.hidden){S.lt=performance.now();S.raf=requestAnimationFrame(frame)}}
   function down(e){if(e.pointerType==='mouse'&&e.button!==0)return;S.drag=true;S.lx=e.clientX;S.ly=e.clientY;S.lt=performance.now();S.wx=S.wy=0;g.classList.add('drag');
     try{g.setPointerCapture(e.pointerId)}catch(_){}kick()}
@@ -1868,19 +1910,40 @@ function build(full){
   var hero=d.getElementById('home');
 
   function heroDone(el){if(el.classList.contains('fx-c')){el.classList.add('tx-done');el.classList.remove('fx-act')}$$('.fx-c',el).forEach(function(b){b.classList.add('tx-done');b.classList.remove('fx-act')})}
-  /* личный scrub-триггер КАЖДОГО текстового блока: анимация идёт, когда до блока долистали (и строго назад при прокрутке вверх) */
-  function txTriggers(){
-    PLAN.forEach(function(P){
-      if(P.mode!=='own')return;var el=P.el,a=P.fill?.96:.98,b=P.fill?.66:.8;     /* текст дорисовывается, когда его низ на ~80% высоты экрана — не «застревает» на полпути */
-      gsap.fromTo(el,{'--tx':0},{'--tx':1,ease:'none',
-        scrollTrigger:{trigger:el,start:function(){return span(el,a,b,1)[0]},end:function(){return span(el,a,b,1)[1]},scrub:SC},
-        onUpdate:function(){var p=this.progress();el.classList.toggle('tx-done',p>=1);el.classList.toggle('fx-act',p>0&&p<1);if(P.dec)decodeOwn(el)}});
-      if(P.dec)decodeOwn(el)})}
+  /* Лёгкий планировщик текста: ОДИН обработчик скролла на ВСЕ блоки (вместо ~130 GSAP-триггеров и твинов).
+     Считает только то, что реально изменилось; у блока — личный прогресс по его собственной позиции (обратимо, со сглаживанием). */
+  var TXS=[],txRaf=0,txLt=0;
+  function txRanges(){TXS.forEach(function(it){var r=span(it.el,it.a,it.b,1);it.s=r[0];it.e=r[1]})}
+  function txApply(it){
+    var el=it.el,p=it.cur,done=p>=1,act=p>0&&p<1;el.style.setProperty('--tx',p.toFixed(3));
+    if(done!==it.done){it.done=done;el.classList.toggle('tx-done',done)}
+    if(act!==it.act){it.act=act;el.classList.toggle('fx-act',act)}
+    if(it.dec)decodeOwn(el)}
+  /* сглаживание ограничено по ВРЕМЕНИ (как scrub у GSAP: цель меняется → плавный перелёт за SC секунд, ease power3.out) —
+     после остановки скролла блоки не «доезжают» долго и не пишут стили лишние кадры */
+  function txTick(now){
+    txRaf=0;var y=W.pageYOffset,busy=false,dur=Math.max(.05,SC)*1000;
+    for(var i=0;i<TXS.length;i++){
+      var it=TXS[i],tg=y<=it.s?0:y>=it.e?1:(y-it.s)/(it.e-it.s);
+      if(tg!==it.to){it.from=it.cur;it.to=tg;it.t0=now}
+      if(it.cur===it.to)continue;
+      var k=Math.min(1,(now-it.t0)/dur),nc=k>=1?it.to:it.from+(it.to-it.from)*(1-Math.pow(1-k,4));
+      if(k<1)busy=true;
+      if(k>=1||Math.abs(nc-it.cur)>=.004){it.cur=nc;txApply(it)}}      /* микро-шаги <0.4% пропускаем */
+    if(busy)txRaf=requestAnimationFrame(txTick)}
+  function txKick(){if(!txRaf)txRaf=requestAnimationFrame(txTick)}
+  function txRef(){txRanges();txKick()}
+  function txInit(){
+    TXS=PLAN.filter(function(P){return P.mode==='own'}).map(function(P){return {el:P.el,dec:P.dec,a:P.fill?.96:.98,b:P.fill?.66:.8,s:0,e:1,cur:0,from:0,to:0,t0:0,done:false,act:false}});
+    txRanges();var y=W.pageYOffset;
+    TXS.forEach(function(it){it.cur=it.to=y<=it.s?0:y>=it.e?1:(y-it.s)/(it.e-it.s);txApply(it)});      /* старт сразу в нужном состоянии, без «доезжания» */
+    W.addEventListener('scroll',txKick,{passive:true});ST.addEventListener('refresh',txRef)}
+  W.__txs=function(){return TXS};
 
   /* 0 · текст: каждому блоку — свой эффект (decode / slice / flip / wave / focus / scan / fill); измеряем в покое, ДО твинов */
   safe(function(){planText(full)});
   W.__moTx=TXI;
-  safe(txTriggers);
+  safe(txInit);
 
   function scrubVar(el,prop,from,to,start,end,sc,ease,extra){
     var f={},v={ease:ease||'none',scrollTrigger:{trigger:el,start:start,end:end,scrub:sc}};
@@ -1976,6 +2039,7 @@ function build(full){
   refreshSoon();
   return function(){/* cleanup при смене режима (gsap.matchMedia сам откатывает твины/триггеры) */
     obs.forEach(function(o){o.disconnect()});
+    W.removeEventListener('scroll',txKick);safe(function(){ST.removeEventListener('refresh',txRef)});if(txRaf)cancelAnimationFrame(txRaf);txRaf=0;TXS=[];
     unsplitAll();
     root.classList.remove('mo','mo-full','mo-lite');
     $$('.mo-p,.mo-act,.mo-done,.mo-par,.hx0,.lit').forEach(function(el){el.classList.remove('mo-p','mo-act','mo-done','mo-par','hx0','lit')})}}
@@ -1994,4 +2058,4 @@ if('requestIdleCallback' in W)requestIdleCallback(startMotion,{timeout:450});els
 })();
 </script>
 </body>
-  </html>
+                                                                                                                                                                   </html>
