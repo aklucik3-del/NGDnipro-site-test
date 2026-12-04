@@ -780,6 +780,14 @@ html:not(.pt-3) .xs{transform:none!important;text-shadow:var(--tsb,none)!importa
 /* Нижние секции не рендерятся, пока не подъедут; размер запоминается после первого показа (без скачков якорей) */
 html.pt-0 .glass::before{display:none}
 </style>
+<style id="smooth-final">
+/* Плавность: появление блоков — компоситорные CSS-переходы (opacity + translate/scale), без пересчёта стилей каждый кадр */
+@media(prefers-reduced-motion:no-preference){
+  html.js:not(.booted) .hero .rv{opacity:0!important;translate:0 38px!important}
+  .js .hero .rv{transition-delay:calc(var(--d,0ms) + .12s)}}
+.js .rv{transition:opacity 1.1s cubic-bezier(.22,1,.36,1),translate 1.2s cubic-bezier(.22,1,.36,1)}
+.js .stg>.rv{transition:opacity 1.1s cubic-bezier(.22,1,.36,1),translate 1.2s cubic-bezier(.22,1,.36,1),scale 1.2s cubic-bezier(.22,1,.36,1)}
+</style>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="c" cx="60" cy="60" r="52" pathLength="1"/><path class="x" pathLength="1" d="M60 26V94M36 52H84"/></svg></div>
@@ -1458,7 +1466,7 @@ d.addEventListener('visibilitychange',function(){if(!d.hidden)go()});go();
 <!-- ✦ MOTION IV: GSAP + ScrollTrigger (scroll-scrub, обратимые 3D-анимации, эксклюзивная типографика) -->
 <script>
 /* Загрузка без рывков: заставка остаётся, пока не готовы шрифты, страница и анимации; потом плавно растворяется */
-(function(){var d=document,done=0;function out(){if(done)return;done=1;requestAnimationFrame(function(){requestAnimationFrame(function(){var i=d.querySelector('.intro');if(i)i.classList.add('out')})})}
+(function(){var d=document,done=0;function out(){if(done)return;done=1;requestAnimationFrame(function(){requestAnimationFrame(function(){d.documentElement.classList.add('booted');var i=d.querySelector('.intro');if(i)i.classList.add('out')})})}
 window.__bootOut=out;setTimeout(out,5000);
 addEventListener('load',function(){setTimeout(function(){if(!window.gsap)out()},1500)})})();
 </script>
@@ -1594,7 +1602,7 @@ function hudInit(){
   d.body.appendChild(h);HUD={el:h,l1:l1,l2:l2,l3:l3,l4:l4};hudUpdate();setInterval(hudUpdate,600)}
 Patrol.hud=hudInit;
 (function(){
-  var n=W.navigator||{},prof=Patrol.profile=ptProfile(),saved=null,force=null,lock=safeGet('ng_patrol_lock')==='1'||safeGet('ng_perf_lock')==='1';   /* lock=1: отладка — без калибровки и реальных замеров */
+  var n=W.navigator||{},prof=Patrol.profile=ptProfile(),saved=null,force=null,lock=true||safeGet('ng_patrol_lock')==='1';   /* lock=1: отладка — без калибровки и реальных замеров */
   safe(function(){var s=JSON.parse(localStorage.getItem('ng_patrol')||'null');if(s&&Date.now()-s.ts<6.048e8)saved=s});
   safe(function(){var f=localStorage.getItem('ng_patrol_force');if(f!=null&&f!=='')force=ptClamp(parseInt(f,10)||0,0,3)});
   /* мгновенная прикидка до калибровки (чтобы первая сборка анимаций сразу была в нужном режиме) */
@@ -2142,9 +2150,10 @@ function startMotion(){
   mm.add(CONDS,function(ctx){if(!ctx.conditions.full&&!ctx.conditions.lite)return;return build(!!ctx.conditions.full)})}
 function stopMotion(){if(mm){safe(function(){mm.revert()});mm=null}}
 var rsT=0;
-Patrol.restart=function(){if((W.pageYOffset||0)>80)return;clearTimeout(rsT);rsT=setTimeout(function w(){if(scrolling()){rsT=setTimeout(w,200);return}rsT=0;stopMotion();startMotion();refreshSoon()},120)};   /* пересборка тяжёлая → никогда посреди скролла */   /* смена режима → пересборка без повтора входа hero */
+Patrol.restart=function(){if(true)return;clearTimeout(rsT);rsT=setTimeout(function w(){if(scrolling()){rsT=setTimeout(w,200);return}rsT=0;stopMotion();startMotion();refreshSoon()},120)};   /* пересборка тяжёлая → никогда посреди скролла */   /* смена режима → пересборка без повтора входа hero */
 /* первую сборку откладываем на «простой» браузера: первый кадр не задерживается даже на слабых устройствах */
-var gate=0;function go(){if(gate)return;gate=1;var run=function(){startMotion();setTimeout(function(){W.__bootOut&&W.__bootOut()},300)};if(W.requestIdleCallback)requestIdleCallback(run,{timeout:700});else setTimeout(run,60)}
+var MOTION=false;   /* true — вернуть тяжёлый scroll-scrub слой (буквы/параллакс); false — плавные лёгкие появления */
+var gate=0;function go(){if(gate)return;gate=1;var run=function(){if(MOTION)startMotion();setTimeout(function(){W.__bootOut&&W.__bootOut()},300)};if(W.requestIdleCallback)requestIdleCallback(run,{timeout:700});else setTimeout(run,60)}
 var fr=(d.fonts&&d.fonts.ready)?d.fonts.ready:Promise.resolve();
 function after(){fr.then(function(){setTimeout(go,300)})}
 if(d.readyState==='complete')after();else W.addEventListener('load',after);
@@ -2152,4 +2161,4 @@ setTimeout(go,3500);
 })();
 </script>
 </body>
-  </html>
+                                                                                                    </html>
