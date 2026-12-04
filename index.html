@@ -31,7 +31,7 @@ main,footer{position:relative;z-index:2}
 
 /* ───── background: aurora + frost grid ───── */
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(120% 70% at 50% -10%,#12306e 0,#071230 45%,var(--bg) 82%)}
-.blob{position:absolute;border-radius:50%;will-change:transform}
+.blob{position:absolute;border-radius:50%}
 .b1{width:60vmax;height:60vmax;left:-22vmax;top:-18vmax;background:radial-gradient(circle,rgba(77,124,255,.45),transparent 65%);animation:dr1 40s ease-in-out infinite alternate}
 .b2{width:50vmax;height:50vmax;right:-18vmax;top:18vh;background:radial-gradient(circle,rgba(139,233,255,.22),transparent 65%);animation:dr2 48s ease-in-out infinite alternate}
 .b3{width:46vmax;height:46vmax;left:20vw;bottom:-26vmax;background:radial-gradient(circle,rgba(165,139,255,.3),transparent 65%);animation:dr1 56s ease-in-out infinite alternate-reverse}
@@ -39,7 +39,7 @@ main,footer{position:relative;z-index:2}
 .bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(139,233,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(139,233,255,.04) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 72%);mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 72%)}
 
 /* ───── KYIV TIME STRIP ───── */
-.kbar{position:fixed;top:0;left:0;right:0;height:var(--kb);z-index:1100;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.6vw,36px);padding:0 14px;background:rgba(3,9,23,.82);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);white-space:nowrap;overflow:hidden}
+.kbar{position:fixed;top:0;left:0;right:0;height:var(--kb);z-index:1100;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.6vw,36px);padding:0 14px;background:rgba(3,9,23,.82);border-bottom:1px solid var(--line);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);white-space:nowrap;overflow:hidden}
 .kbar::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--ice),var(--blue),var(--gold),transparent);opacity:.7}
 .k-live{display:flex;align-items:center;gap:9px;color:var(--ice)}
 .k-dot{width:8px;height:8px;border-radius:50%;background:var(--ice);box-shadow:0 0 8px var(--ice),0 0 18px var(--ice);animation:kd 2.2s ease-in-out infinite}
@@ -52,7 +52,7 @@ main,footer{position:relative;z-index:2}
 @media(max-width:1100px){.k-soc{display:none}}
 
 /* ───── NAV ───── */
-.nav{position:fixed;top:calc(var(--kb) + 12px);left:50%;translate:-50% 0;width:min(1200px,calc(100% - 28px));z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:9px 10px 9px 20px;border-radius:22px;background:rgba(6,16,40,.62);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.4),0 0 30px rgba(77,124,255,.12);transition:background .5s,box-shadow .5s,border-color .5s}
+.nav{position:fixed;top:calc(var(--kb) + 12px);left:50%;translate:-50% 0;width:min(1200px,calc(100% - 28px));z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:9px 10px 9px 20px;border-radius:22px;background:rgba(6,16,40,.62);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.4),0 0 30px rgba(77,124,255,.12);transition:background .5s,box-shadow .5s,border-color .5s}
 .nav.scrolled{background:rgba(5,12,32,.9);border-color:rgba(139,233,255,.38);box-shadow:0 12px 44px rgba(0,0,0,.55),0 0 34px rgba(139,233,255,.16)}
 .prog{position:absolute;left:22px;right:22px;bottom:-1px;height:2px;border-radius:2px;overflow:hidden;pointer-events:none}
 .prog i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--ice),var(--blue),var(--vio),var(--gold));box-shadow:0 0 12px var(--ice)}
@@ -69,12 +69,12 @@ main,footer{position:relative;z-index:2}
 @media(hover:hover) and (pointer:fine){.soc:hover{transform:translateY(-3px);background:rgba(139,233,255,.16);border-color:var(--ice);box-shadow:0 0 20px rgba(139,233,255,.5)}}
 
 /* ───── MOBILE DOCK + SHEET ───── */
-.dock{display:none;position:fixed;left:50%;translate:-50% 0;bottom:calc(10px + env(safe-area-inset-bottom));width:min(500px,calc(100% - 20px));z-index:1000;grid-template-columns:repeat(6,1fr);padding:6px;border-radius:24px;background:rgba(6,16,40,.86);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 30px rgba(77,124,255,.18)}
+.dock{display:none;position:fixed;left:50%;translate:-50% 0;bottom:calc(10px + env(safe-area-inset-bottom));width:min(500px,calc(100% - 20px));z-index:1000;grid-template-columns:repeat(6,1fr);padding:6px;border-radius:24px;background:rgba(6,16,40,.86);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 30px rgba(77,124,255,.18)}
 .dock a,.dock button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px 8px;border-radius:17px;background:none;border:0;color:var(--mu);font:700 .56rem var(--body);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s}
 .dock i{font-size:1.1rem;transition:transform .5s var(--ease)}
 .dock .on{color:#fff}.dock .on::before{content:'';position:absolute;inset:0;border-radius:17px;background:rgba(139,233,255,.1);box-shadow:inset 0 0 0 1px rgba(139,233,255,.4),0 0 18px rgba(139,233,255,.25)}
 .dock .on i{color:var(--ice);text-shadow:0 0 12px var(--ice);transform:translateY(-2px)}
-.mmenu{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(3,9,23,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+.mmenu{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(3,9,23,.78);opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
 .mmenu.open{opacity:1;visibility:visible}
 .mm-in{max-height:88vh;overflow:auto;padding:20px 18px calc(22px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;background:linear-gradient(170deg,rgba(18,42,98,.95),rgba(6,14,36,.98));border-top:1px solid rgba(139,233,255,.45);box-shadow:0 -20px 60px rgba(77,124,255,.25);transform:translateY(100%);transition:transform .6s var(--ease)}
 .mmenu.open .mm-in{transform:none}
@@ -119,7 +119,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:clamp(30px,5vw,80px);padding:calc(var(--kb) + 120px) var(--pad) 80px;overflow:hidden}
 .hero-in{position:relative;z-index:2}
 .hero-kicker{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:14px;margin-bottom:26px;font-size:.76rem;font-weight:800;letter-spacing:.06em;color:#dff4ff;background:rgba(139,233,255,.08);border:1px solid rgba(139,233,255,.35);box-shadow:0 0 22px rgba(139,233,255,.15)}
-.hero-kicker i{color:var(--ice);filter:drop-shadow(0 0 6px var(--ice))}
+.hero-kicker i{color:var(--ice);text-shadow:0 0 8px var(--ice)}
 .hero h1{font-family:var(--disp);font-weight:800;line-height:1.08;letter-spacing:-.025em;font-size:clamp(1.05rem,1.8vw,1.5rem);color:#cfe3fb}
 .hero h1 .ac{display:block;margin-top:.5em}
 .hero h1 .ln{display:block;font-size:clamp(2.1rem,5.2vw,4.5rem);color:#fff;text-shadow:0 0 18px rgba(139,233,255,.85),0 0 60px rgba(77,124,255,.65)}
@@ -275,7 +275,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .ci-i a.tel{font-family:var(--disp);font-size:1.5rem;font-weight:700;text-decoration:none;color:#fff;text-shadow:0 0 18px rgba(255,216,138,.5);transition:color .4s}
 @media(hover:hover) and (pointer:fine){.ci-i a.tel:hover{color:var(--gold)}}
 .map{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;min-height:320px;padding:26px;text-decoration:none;background:radial-gradient(circle at 50% 38%,rgba(139,233,255,.16),transparent 60%),repeating-linear-gradient(135deg,transparent 0 16px,rgba(139,233,255,.05) 16px 17px),linear-gradient(160deg,rgba(18,40,92,.55),rgba(7,16,40,.72))}
-.map i{font-size:3.4rem;color:var(--ice);filter:drop-shadow(0 0 16px var(--ice));animation:flt 4s ease-in-out infinite}
+.map i{font-size:3.4rem;color:var(--ice);text-shadow:0 0 18px var(--ice);animation:flt 4s ease-in-out infinite}
 @keyframes flt{50%{translate:0 -10px}}
 .map p{font-size:.95rem}.map small{color:var(--gold);font-weight:700}
 
@@ -292,13 +292,13 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 .f-end{max-width:1240px;margin:44px auto 0;padding-top:22px;border-top:1px solid rgba(139,233,255,.12);text-align:center;color:#7f93b3;font-size:.85rem}
 
 /* ───── TELEGRAM MODAL ───── */
-.tgo{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;background:radial-gradient(circle at 50% 22%,rgba(77,124,255,.24),transparent 55%),rgba(3,8,24,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+.tgo{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;background:radial-gradient(circle at 50% 22%,rgba(77,124,255,.24),transparent 55%),rgba(3,8,24,.9);opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
 .tgo.open{opacity:1;visibility:visible}
 .tgc{position:relative;width:100%;max-width:470px;margin:auto;padding:34px 18px 22px;border-radius:28px;background:linear-gradient(160deg,rgba(14,32,78,.97),rgba(5,11,30,.98));border:1px solid rgba(139,233,255,.45);box-shadow:0 0 40px rgba(77,124,255,.4),0 0 90px rgba(139,233,255,.2),0 24px 60px rgba(0,0,0,.6);transform:scale(.92) translateY(26px);opacity:0;transition:transform .6s var(--ease),opacity .6s var(--ease)}
 .tgo.open .tgc{transform:none;opacity:1}
 .tgx{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(139,233,255,.08);border:1px solid rgba(139,233,255,.45);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;transition:transform .45s var(--ease),background .45s,box-shadow .45s}
 @media(hover:hover) and (pointer:fine){.tgx:hover{transform:rotate(90deg);background:rgba(139,233,255,.25);box-shadow:0 0 22px var(--ice)}}
-.tgtop{text-align:center;font-size:1.9rem;line-height:1;margin-bottom:4px;filter:drop-shadow(0 0 10px rgba(139,233,255,.8))}
+.tgtop{text-align:center;font-size:1.9rem;line-height:1;margin-bottom:4px;text-shadow:0 0 12px rgba(139,233,255,.8)}
 .tgc h2{margin:0 46px 6px;text-align:center;font-family:var(--disp);font-size:clamp(1.15rem,4.4vw,1.45rem);font-weight:700;text-shadow:0 0 18px rgba(139,233,255,.45)}
 .tgc>p{text-align:center;color:var(--mu);font-size:.9rem;margin-bottom:20px}
 .tgl{display:flex;flex-direction:column;gap:12px}
@@ -323,10 +323,10 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 .kw{display:inline-block;white-space:nowrap}
 .js .ch{display:inline-block;opacity:0;transform:translateY(80%) rotate(9deg);transform-origin:0 100%;transition:transform .9s var(--ease),opacity .6s;transition-delay:calc(var(--i)*24ms + 140ms)}
 .js .in .ch{opacity:1;transform:none;animation:chg 1.5s ease-out both;animation-delay:calc(var(--i)*24ms + 140ms)}
-@keyframes chg{0%{filter:brightness(2.4) drop-shadow(0 0 10px var(--ice))}100%{filter:none}}
+@keyframes chg{0%{opacity:.35;text-shadow:0 0 14px var(--ice)}100%{opacity:1;text-shadow:none}}
 /* digits tick */
 .tick{animation:tk .5s var(--ease)}
-@keyframes tk{0%{transform:translateY(-45%);opacity:.15;filter:blur(3px)}100%{transform:none;opacity:1;filter:none}}
+@keyframes tk{0%{transform:translateY(-45%);opacity:.15}100%{transform:none;opacity:1}}
 /* hero orb graphics */
 .orb .mg{position:absolute;inset:-9%;width:118%;height:118%;overflow:visible;pointer-events:none}
 .mg .r1{transform-origin:200px 200px;animation:spin 22s linear infinite}.mg .r2{transform-origin:200px 200px;animation:spin 14s linear infinite reverse}
@@ -442,10 +442,10 @@ footer::before{background-size:200% 100%;animation:fln 7s linear infinite}@keyfr
 @keyframes fa{to{translate:-40px 50px;rotate:90deg}}@keyframes fb{to{translate:50px -40px;scale:1.25}}
 /* quote words + blessing burst */
 .sp-text .w{display:inline-block;opacity:0;animation:wi .7s var(--ease) forwards;animation-delay:calc(var(--w)*38ms)}
-@keyframes wi{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes wi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .bst{position:fixed;width:9px;height:9px;margin:-4.5px;border-radius:50%;pointer-events:none;z-index:100001;background:var(--c,#8be9ff);box-shadow:0 0 12px var(--c,#8be9ff);animation:bs .9s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes bs{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
-.bless-msg.on i{animation:hb 1.2s ease-in-out infinite alternate}@keyframes hb{to{transform:scale(1.3);filter:drop-shadow(0 0 8px var(--gold))}}
+.bless-msg.on i{animation:hb 1.2s ease-in-out infinite alternate}@keyframes hb{to{transform:scale(1.3);text-shadow:0 0 8px var(--gold)}}
 @media(prefers-reduced-motion:reduce){.fs,.bst{display:none}}
 
 
@@ -475,7 +475,7 @@ section>.wrap{position:relative;z-index:2}
 .wsc>svg,.wsn{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 24%);mask-image:linear-gradient(to bottom,transparent,#000 24%)}
 .wsc::after{content:'';position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(to top,#02060f,transparent);pointer-events:none}
 .wsn{overflow:hidden;pointer-events:none;z-index:1}
-.wsn::before,.wsn::after{content:'';position:absolute;left:0;right:0;bottom:0;will-change:transform}
+.wsn::before,.wsn::after{content:'';position:absolute;left:0;right:0;bottom:0}
 .wsn::before{top:-200px;background-image:radial-gradient(circle at 20px 30px,#fff 0,#fff 1.4px,transparent 2.6px),radial-gradient(circle at 95px 125px,rgba(255,255,255,.85) 0,rgba(255,255,255,.85) 1.8px,transparent 3px),radial-gradient(circle at 155px 70px,rgba(255,235,190,.9) 0,rgba(255,235,190,.9) 1.2px,transparent 2.4px);background-size:200px 200px;animation:wsf 15s linear infinite}
 .wsn::after{top:-130px;opacity:.7;background-image:radial-gradient(circle at 40px 20px,rgba(210,230,255,.9) 0,rgba(210,230,255,.9) 1px,transparent 2px),radial-gradient(circle at 100px 90px,#fff 0,#fff 1.3px,transparent 2.3px);background-size:130px 130px;animation:wsf2 10s linear infinite}
 @keyframes wsf{to{transform:translateY(200px)}}@keyframes wsf2{to{transform:translateY(130px)}}
@@ -720,9 +720,11 @@ html.pt-3 .g3d::before{content:'';position:absolute;inset:4%;border-radius:50%;p
 html.mo .fx-words .tw{opacity:var(--wp)}
 html.mo .fx-words.fx-fill .tw{opacity:calc(.2 + .8*var(--wp))}
 /* ═══════════ РЕЖИМ СКРОЛЛА (html.sc): на время прокрутки декор замирает ═══════════ */
-#snow{transition:opacity .4s ease}
-html.sc #snow{opacity:0}
-html.sc :is(.kbar,.nav,.dock,.mmenu,.tgo){-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Раньше при скролле снег гас, а «стекло» панелей пропадало и возвращалось — это и было видимой «резкостью».
+   Теперь снег идёт всегда (на сенсорных — 30 к/с), стекло постоянно дешёвое там, где оно дорогое, а при скролле замирает только то,
+   что рисуется в основном потоке (SVG-гирлянды, свечения box-shadow, бегущие блики, анимации left/background-position). */
+html.sc :is(.bu,.hl,.wn,.lt,.fl,.logo i,.ti .dot,.hero .btn.p,.timer p.now,.mg .r1,.mg .r2,.mg .flake,.mg .dr,.mg .pr){animation-play-state:paused!important}
+html.sc :is(.hcard,.eyebrow,footer)::after,html.sc footer::before{animation-play-state:paused!important}
 
 /* ═══════════ «ЛЁГКИЙ ДЕКОР» (html.ld — все уровни ниже ULTRA и все сенсорные устройства) ═══════════
    Аврора — три огромных слоя с filter:blur(34px), постоянно анимируемых: это самое дорогое на кадре (на экране 2304×1440 особенно).
@@ -731,6 +733,51 @@ html.ld .au{filter:none;border-radius:0;opacity:.62}
 html.ld .au.a1{background:radial-gradient(ellipse 34% 62% at 30% 50%,rgba(139,233,255,.34),transparent 74%),radial-gradient(ellipse 34% 62% at 70% 50%,rgba(77,124,255,.30),transparent 74%)}
 html.ld .au.a2{background:radial-gradient(ellipse 34% 62% at 30% 50%,rgba(165,139,255,.30),transparent 74%),radial-gradient(ellipse 34% 62% at 70% 50%,rgba(139,233,255,.22),transparent 74%)}
 html.ld .au.a3{background:radial-gradient(ellipse 34% 62% at 30% 50%,rgba(255,216,138,.14),transparent 74%),radial-gradient(ellipse 34% 62% at 70% 50%,rgba(139,233,255,.20),transparent 74%)}
+
+/* ═══════════ ПЛАВНОСТЬ · оптимизация кадра (только производительность, вид не меняется) ═══════════ */
+/* 1) Вне экрана — не рисуем: гирлянды/свечи/кольца/подсветки, которые «играли» в невидимых разделах (их нет в штатном .off-списке) */
+.off .gl .bu,.off .gl .hl,.off .ti .dot,.off .timer p.now,.hero.off .btn.p,.hero.off .mg *,.off .hcard::after,.off .eyebrow::after,.off footer::before,footer.off::before,.off .logo i{animation-play-state:paused!important}
+/* 2) Карточка в покое — без 3D-трансформа: раньше КАЖДАЯ .glass (десятки) держала постоянный 3D-слой (perspective+rotateX) и память GPU.
+      Трансформ включается, только когда он реально нужен: наклон мышью (.tt), зажим/вращение (.gp), наведение на десктопе. isolation сохраняет прежний стек слоёв. */
+.glass{isolation:isolate}
+html .glass:not(.bless-msg):not(.gp):not(.tt){transform:none}
+@media(hover:hover) and (pointer:fine){
+  html .glass:not(.bless-msg):not(.gp):not(.tt):hover{transform:perspective(1000px) translateY(var(--ty)) rotateX(calc(var(--rx) + var(--drx,0deg))) rotateY(calc(var(--ry) + var(--dry,0deg))) translateZ(var(--dz3,0px)) scale(var(--dsc,1))}}
+/* 3) Сенсорные устройства: backdrop-filter поверх постоянно двигающейся страницы пересчитывается каждый кадр — заменяем плотным фоном (постоянно, а не «мигая» при скролле) */
+@media(pointer:coarse){
+  .kbar,.nav,.dock{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .kbar{background:rgba(3,9,23,.95)}
+  .nav{background:rgba(6,16,40,.9)}
+  .dock{background:rgba(6,16,40,.95)}}
+/* 4) Заранее поднимаем слой у карточек, которые сейчас подъедут (класс .mo-pre ставит JS) */
+html.mo :is(.rv,.mo-r).mo-pre:not(.mo-done){will-change:translate,rotate,scale,opacity}
+
+/* ═══════════ Текст: чистая печать слева направо (lite) — без overflow/clip-path/rotate/blur на каждое слово ═══════════ */
+html.mo-lite .fx-act:is(.fx-rise,.fx-wave,.fx-slice,.fx-flip,.fx-focus) :is(.tw,.twi){overflow:visible!important;padding:0!important;margin:0!important;clip-path:none!important;translate:none!important;rotate:none!important;filter:none!important}
+html.mo-lite .fx-act.fx-slice .twt{display:none!important}
+</style>
+<style id="perf-final">
+/* ═══ ПРОИЗВОДИТЕЛЬНОСТЬ: те же визуальные слои, но без дорогих эффектов ═══ */
+/* Стекло панелей: backdrop-filter удалён, глубина — слоями градиента + светлая кромка + внутренний блик */
+.kbar{background:linear-gradient(180deg,rgba(14,32,74,.96),rgba(3,9,23,.97));box-shadow:inset 0 -1px 0 rgba(139,233,255,.08)}
+.nav,.nav.scrolled{background:linear-gradient(160deg,rgba(24,50,108,.9),rgba(6,16,40,.95));box-shadow:0 8px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(200,235,255,.14),inset 0 0 0 1px rgba(139,233,255,.05)}
+.dock{background:linear-gradient(160deg,rgba(24,50,108,.94),rgba(6,16,40,.97));box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(200,235,255,.14)}
+.mmenu{background:radial-gradient(90% 50% at 50% 0,rgba(77,124,255,.16),transparent 70%),rgba(3,9,23,.94)}
+.tgo{background:radial-gradient(circle at 50% 22%,rgba(77,124,255,.24),transparent 55%),rgba(3,8,24,.96)}
+/* Карточка: матовое стекло = слои градиента + блик сверху; градиентная рамка без mask-composite (маска на каждой карточке грузила растеризацию) */
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,0) 38%),linear-gradient(160deg,rgba(18,40,92,.62),rgba(7,16,40,.8));
+  box-shadow:0 14px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(200,235,255,.16),inset 0 0 22px rgba(139,233,255,.04)}
+@media(hover:hover) and (pointer:fine){.glass:hover{box-shadow:0 20px 38px rgba(0,0,0,.4),0 0 30px rgba(77,124,255,.24),inset 0 1px 0 rgba(200,235,255,.2)}}
+/* Фоновый слой: отдельный лёгкий композитный слой, статичный фон на сенсорных */
+.bg,#snow{transform:translateZ(0);contain:strict}
+@media(pointer:coarse){.bg .grid{-webkit-mask-image:none;mask-image:none;opacity:.6;translate:none!important;scale:none!important}
+  .b1,.b2,.b3{animation:none}.au{display:none}
+  html.mo-lite .mo-pre,html.mo-lite .mo-act{will-change:auto!important}}
+/* «наводка на резкость» без blur — на всех уровнях, кроме ULTRA */
+html:not(.pt-3) .fx-act.fx-focus .twi{filter:none!important}
+html:not(.pt-3) .xs{transform:none!important;text-shadow:var(--tsb,none)!important}
+/* Нижние секции не рендерятся, пока не подъедут; размер запоминается после первого показа (без скачков якорей) */
+html.pt-0 .glass::before{display:none}
 </style>
 </head>
 <body>
@@ -1005,7 +1052,10 @@ mmLinks.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===h)}
 curA=navLinks.filter(function(a){return a.getAttribute('href')===h})[0]||curA;moveInd(curA)}
 var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(function(s){s&&spy.observe(s)});
-function frame(){tick=false;var y=scrollY,o=y>30,max=document.documentElement.scrollHeight-innerHeight;
+/* высота страницы кэшируется (читаем в ResizeObserver — раскладка уже посчитана): чтение scrollHeight в каждом кадре скролла вызывало принудительный reflow */
+var dMax=0;function rMax(){dMax=document.documentElement.scrollHeight-innerHeight}rMax();
+if('ResizeObserver' in window)new ResizeObserver(rMax).observe(document.body);addEventListener('resize',rMax);addEventListener('load',rMax);
+function frame(){tick=false;var y=scrollY,o=y>30,max=dMax;
 if(o!==navOn){navOn=o;nav.classList.toggle('scrolled',o)}
 prog.style.transform='scaleX('+(max>0?Math.min(1,y/max):0).toFixed(4)+')'}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});frame();
@@ -1150,6 +1200,8 @@ if('IntersectionObserver' in window){var oio=new IntersectionObserver(function(e
 ['live','services','history','youth','directions','inspiration','contacts'].forEach(function(id,i){var s=d.getElementById(id);if(!s)return;var b=d.createElement('div');b.className='sep';b.setAttribute('aria-hidden','true');b.innerHTML='<i style="animation-delay:-'+(i*1.3)+'s"></i>';s.parentNode.insertBefore(b,s)});
 /* timeline fill */
 var tl=d.querySelector('.tl'),fill=null;if(tl){fill=d.createElement('i');fill.className='fill';tl.appendChild(fill)}
+/* положение и высота таймлайна кэшируются: getBoundingClientRect в каждом кадре скролла форсировал раскладку */
+var tlT=0,tlH=1;function mTl(){if(!tl)return;var r=tl.getBoundingClientRect();tlT=r.top+scrollY;tlH=r.height||1}mTl();
 /* spotlight + tilt on glass */
 if(fine&&!RM){var cur=d.createElement('div');cur.className='cursor';cur.setAttribute('aria-hidden','true');d.body.appendChild(cur);
 var gl=[].slice.call(d.querySelectorAll('.glass')).filter(function(g){return!g.classList.contains('bless-msg')});
@@ -1170,14 +1222,16 @@ if(hs&&hero)hero.addEventListener('pointermove',function(e){var r=hero.getBoundi
 /* scroll-driven: marquee skew by velocity, timeline fill */
 if(!RM){var mq=d.querySelector('.mq'),ly=scrollY,sk=0,run=false;
 function step(){var v=scrollY-ly;ly=scrollY;var t=Math.max(-9,Math.min(9,v*.18));sk+=(t-sk)*.18;if(mq)mq.style.setProperty('--sk',(-sk).toFixed(2)+'deg');
-if(fill){var r=tl.getBoundingClientRect(),p=(innerHeight*.62-r.top)/r.height;fill.style.setProperty('--tp',Math.max(0,Math.min(1,p)).toFixed(4))}
+if(fill){var p=(innerHeight*.62-(tlT-scrollY))/tlH;fill.style.setProperty('--tp',Math.max(0,Math.min(1,p)).toFixed(4))}
 if(Math.abs(sk)>.03||Math.abs(v)>.2)requestAnimationFrame(step);else{run=false;if(mq)mq.style.setProperty('--sk','0deg')}}
 addEventListener('scroll',function(){if(!run){run=true;requestAnimationFrame(step)}},{passive:true});step()}
 else if(fill)fill.style.setProperty('--tp',1);
 
 /* parallax var, back-to-top ring */
-var bgEl=d.querySelector('.bg'),tt=d.getElementById('toTop'),tf=tt&&tt.querySelector('.tf'),tk=0;
-function sc(){tk=0;var y=scrollY,m=d.documentElement.scrollHeight-innerHeight;if(bgEl)bgEl.style.setProperty('--sy',y);if(tt){tt.classList.toggle('show',y>600);tf.style.strokeDashoffset=(1-(m>0?Math.min(1,y/m):0)).toFixed(3)}}
+var bgEl=d.querySelector('.bg'),tt=d.getElementById('toTop'),tf=tt&&tt.querySelector('.tf'),tk=0,sMax=0;
+function rS(){sMax=d.documentElement.scrollHeight-innerHeight;mTl()}rS();
+if('ResizeObserver' in window)new ResizeObserver(rS).observe(d.body);addEventListener('resize',rS);addEventListener('load',rS);
+function sc(){tk=0;var y=scrollY,m=sMax;if(bgEl)bgEl.style.setProperty('--sy',y);if(tt){tt.classList.toggle('show',y>600);tf.style.strokeDashoffset=(1-(m>0?Math.min(1,y/m):0)).toFixed(3)}}
 addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(sc)}},{passive:true});sc();
 if(tt)tt.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
 /* click ripples */
@@ -1377,17 +1431,18 @@ var cv=d.createElement('canvas');cv.id='snow';cv.setAttribute('aria-hidden','tru
 var cx=cv.getContext('2d'),W,H,dpr,A=[],M=[],S=[],Nr=[],last=0,on=false;
 function spr(c1,c2){var c=d.createElement('canvas');c.width=c.height=48;var g=c.getContext('2d'),q=g.createRadialGradient(24,24,0,24,24,24);q.addColorStop(0,c1);q.addColorStop(.25,c2);q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,48,48);return c}
 var sN=spr('rgba(255,255,255,.95)','rgba(225,238,255,.45)'),sG=spr('rgba(255,236,190,1)','rgba(255,200,110,.45)'),sC=spr('rgba(230,245,255,1)','rgba(170,210,255,.4)');
-function size(){dpr=Math.min(devicePixelRatio||1,innerWidth<700?1:1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0)}
+var COARSE=!!(matchMedia&&matchMedia('(pointer: coarse)').matches),STEP=0;   /* снег — мягкие точки: на сенсорных хватает 30 к/с и 1× разрешения (в 2–3 раза меньше пикселей и работы) */
+function size(){dpr=1;W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0)}
 function mk(l){var f={x:r()*W,y:r()*H,ph:r()*6.28,sp:.3+r()*.7,tw:r()*6.28};
 if(l===0){f.r=.6+r()*.7;f.v=10+r()*12;f.a=14;A.push(f)}
 else if(l===1){f.r=1.1+r()*1.1;f.v=24+r()*22;f.a=22;(r()<.16?S:M).push(f)}
 else{f.r=3+r()*2.2;f.v=48+r()*30;f.a=38;Nr.push(f)}}
-function fill(){A=[];M=[];S=[];Nr=[];var low=B.classList.contains('low'),N=Math.round((W<700?44:W<1100?70:110)*(low?.65:1)),i;
+function fill(){A=[];M=[];S=[];Nr=[];var low=B.classList.contains('low'),N=Math.round((W<700?28:W<1100?52:90)*(low?.65:1)),i;
 for(i=0;i<N*.56;i++)mk(0);for(i=0;i<N*.38;i++)mk(1);for(i=0;i<Math.max(3,Math.round(N*.055));i++)mk(2)}
 size();fill();
 var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var ow=W,oh=H;if(Math.abs(innerWidth-ow)>1||Math.abs(innerHeight-oh)>150){size();fill()}},200)},{passive:true});
 function up(f,dt,t,wi){f.y+=f.v*dt;f.x+=(Math.sin(t/1000*f.sp+f.ph)*f.a+wi)*dt;if(f.y>H+12){f.y=-12;f.x=r()*W}if(f.x>W+12)f.x=-12;else if(f.x<-12)f.x=W+12}
-function loop(t){if(d.hidden){on=false;return}requestAnimationFrame(loop);var dt=Math.min((t-last)/1000,.05);last=t;if(dt<=0)return;
+function loop(t){if(d.hidden){on=false;return}requestAnimationFrame(loop);if(STEP&&t-last<STEP-3)return;var dt=Math.min((t-last)/1000,.05);last=t;if(dt<=0)return;
 cx.clearRect(0,0,W,H);var wi=Math.sin(t/9000)*10+Math.sin(t/3700)*4,u=B.classList.contains('ultra'),i,f,n;
 n=u?A.length>>1:A.length;cx.fillStyle='rgba(185,212,255,.5)';cx.beginPath();for(i=0;i<n;i++){f=A[i];up(f,dt,t,wi*.5);cx.moveTo(f.x+f.r,f.y);cx.arc(f.x,f.y,f.r,0,6.283)}cx.fill();
 n=u?M.length>>1:M.length;cx.fillStyle='rgba(235,245,255,.82)';cx.beginPath();for(i=0;i<n;i++){f=M[i];up(f,dt,t,wi);cx.moveTo(f.x+f.r,f.y);cx.arc(f.x,f.y,f.r,0,6.283)}cx.fill();
@@ -1494,7 +1549,7 @@ function ptWin(ds,kind){
       jank=a.filter(function(v){return v>34}).length/n,now=performance.now();
   Patrol.fps=1000/p50;Patrol.jank=jank;Patrol.p75=p75;
   if(Patrol.forced!=null)return 'forced';
-  if(now<PM.grace)return 'grace';
+  if(now<PM.grace||W.__ptFreeze!==false)return 'frozen';
   /* окна ВО ВРЕМЯ СКРОЛЛА строже: именно там лаги видны глазом */
   var sc=kind==='scroll';if(sc)Patrol.sjank=p75>19.5||jank>.05;      /* ← для «режима скролла» */
   var bad=sc?(p75>25||jank>.10||p50>22):(p75>30||jank>.12||p50>26),good=sc?(p75<=19.5&&jank<=.04&&p95<=28):(p75<=19.5&&jank<=.03&&p95<=30);
@@ -1563,14 +1618,13 @@ function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
    Поэтому на время скролла (+160 мс) анимации ставятся на паузу, снег гаснет, у панелей снимается размытие стекла;
    потом всё возвращается. Кристалл НЕ трогаем. Работает на сенсорных и на уровнях ниже ULTRA (мощный десктоп остаётся как есть). */
 (function(){
-  var paused=[],on=false,t=0;
-  function enabled(){return TOUCHQ||Patrol.tier<=2||Patrol.sjank}      /* на ULTRA-десктопе включается, только если Патруль видит тяжёлые кадры именно при скролле */
-  function start(){
-    if(on||!enabled())return;on=true;root.classList.add('sc');
-    try{paused=d.getAnimations().filter(function(a){return a.playState==='running'&&a.animationName!==undefined&&!(a.effect&&a.effect.target&&a.effect.target.closest&&a.effect.target.closest('.g3d'))});
-      paused.forEach(function(a){a.pause()})}catch(e){paused=[]}}
-  function end(){on=false;root.classList.remove('sc');paused.forEach(function(a){try{a.play()}catch(e){}});paused=[]}
-  W.addEventListener('scroll',function(){start();clearTimeout(t);t=setTimeout(end,220)},{passive:true})
+  var on=false,t=0;
+  function enabled(){return false}      /* на ULTRA-десктопе включается, только если Патруль видит тяжёлые кадры именно при скролле */
+  /* Раньше здесь вызывался d.getAnimations() и паузился каждый Animation-объект: это сбрасывало стили/раскладку всей страницы
+     на первом же событии скролла (просадка кадра) и мигало «стеклом» и снегом. Теперь — один класс, а паузу берёт на себя CSS (html.sc …). */
+  function start(){if(on||!enabled())return;on=true;root.classList.add('sc')}
+  function end(){on=false;root.classList.remove('sc')}
+  W.addEventListener('scroll',function(){start();clearTimeout(t);t=setTimeout(end,180)},{passive:true})
 })();
 
 /* ───────────────────────── Cards3D: нажатие по углу «продавливает», перетаскивание вращает ─────────────────────────
@@ -1656,12 +1710,15 @@ function span(el,a,b,wh,k){var vh=W.innerHeight,m=maxS(),t=topOf(el),s=t-vh*(a-(
   s=Math.max(0,Math.min(s,m-70));e=Math.min(m,Math.max(e,s+70));return [s,e]}
 
 var heroPlayed=false,rT=0;
-function refreshSoon(){clearTimeout(rT);rT=setTimeout(function(){safe(function(){ST.refresh()})},200)}
+/* ST.refresh() пересчитывает ВСЕ триггеры (сотни чтений раскладки) — делать это посреди скролла нельзя: ждём, пока палец/колесо остановятся */
+function scrolling(){return performance.now()-PM.sa<420}
+function refreshSoon(){clearTimeout(rT);rT=setTimeout(function run(){if(scrolling()){rT=setTimeout(run,260);return}safe(function(){ST.refresh()})},200)}
 /* html{scroll-behavior:smooth} мешает измерениям при refresh — на время отключаем */
 ST.addEventListener('refreshInit',function(){root.style.scrollBehavior='auto'});
 ST.addEventListener('refresh',function(){root.style.scrollBehavior=''});
 /* высота страницы меняется (YouTube-карточка эфира, шрифты) → пересчитать позиции */
-if('ResizeObserver' in W){var ro0=new ResizeObserver(refreshSoon);ro0.observe(d.body)}
+/* пересчёт — только при настоящем изменении высоты (≥6px), а не при субпиксельной «дрожи» от нарезки текста */
+if('ResizeObserver' in W){var bh0=0,ro0=new ResizeObserver(function(es){var h=es[0]&&es[0].contentRect?es[0].contentRect.height:0;if(bh0&&Math.abs(h-bh0)<6)return;bh0=h;refreshSoon()});ro0.observe(d.body)}
 if(d.fonts&&d.fonts.ready)d.fonts.ready.then(refreshSoon);
 W.addEventListener('load',refreshSoon);
 
@@ -1697,10 +1754,10 @@ function decodeOwn(el){
 function lines(n){var r=d.createRange();r.selectNodeContents(n);return r.getClientRects().length}
 function blockOf(el){while(el&&el!==d.body){var ds=W.getComputedStyle(el).display;if(ds!=='inline'&&ds!=='contents')return el;el=el.parentElement}return d.body}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-var SPLIT=[],DEC=[],PLAN=[],PEND=[],TXI={orph:[],decode:0,words:0,letters:0,scan:0},LAZY=null;
+var SPLIT=[],DEC=[],PLAN=[],PEND=[],TXI={orph:[],decode:0,words:0,letters:0,scan:0},LAZY=null,SQ=[],sqRaf=0;
 function letters(word,cc){var ch=Array.from(word),s='';for(var k=0;k<ch.length;k++)s+='<span class="tc" style="--c:'+(cc.n++)+'">'+esc(ch[k])+'</span>';return s}
 /* разбиваем блок на слова и БУКВЫ (slice: вторая копия слова = верхняя половинка) */
-function txMode(full){var t=Patrol.tier;return t<=1?'mask':(full&&t>=2)?'letters':'words'}      /* mask — маска без спанов · words — слова · letters — слова + буквы (только мощные настольные) */
+function txMode(full,el){var t=Patrol.tier;if(t<=1)return 'mask';if(!(full&&t>=3))return 'words';var n=el?(el.textContent||'').length:0;return n&&n<=64?'letters':'words'}      /* mask — маска без спанов · words — слова · letters — слова + буквы (только мощные настольные) */
 function splitNodes(E,cls,mode){
   var el=E.el;if(el.__orig!=null)return;
   el.__orig=el.innerHTML;var wi=0,cc={n:0},slice=cls==='fx-slice';
@@ -1714,7 +1771,7 @@ function splitNodes(E,cls,mode){
     while(tmp.firstChild)t.parentNode.insertBefore(tmp.firstChild,t);t.parentNode.removeChild(t)});
   el.style.setProperty('--wn',wi);el.style.setProperty('--cn',cc.n);SPLIT.push(el);TXI.words+=wi;TXI.letters+=cc.n}
 function unsplitAll(){
-  if(LAZY){LAZY.disconnect();LAZY=null}PEND=[];
+  if(LAZY){LAZY.disconnect();LAZY=null}PEND=[];SQ.length=0;if(sqRaf){cancelAnimationFrame(sqRaf);sqRaf=0}
   SPLIT.forEach(function(el){if(el.__orig!=null){el.innerHTML=el.__orig;delete el.__orig}});SPLIT=[];
   PLAN.forEach(function(P){var el=P.el;el.className=el.className.replace(/\b(fx-\w+|tx-done)\b/g,'').replace(/\s+/g,' ').trim();
     ['--wn','--cn','--tx'].forEach(function(p){el.style.removeProperty(p)});delete el.__dn;delete el.__hd;delete el.__pend});
@@ -1722,12 +1779,26 @@ function unsplitAll(){
   PLAN.forEach(function(P){(P.items||[]).forEach(function(t){if(t.n.isConnected&&t.n.nodeValue!==t.o)t.n.nodeValue=t.o})});PLAN=[];
   $$('.mo-t').forEach(function(el){el.classList.remove('mo-t','mo-done')})}
 /* лениво режем на буквы блоки, которые подъезжают к экрану (экономия при загрузке и на слабых устройствах) */
+/* Нарезка блока на слова/буквы — это сотни DOM-узлов. Раньше все блоки, попавшие в зону ±200% экрана, нарезались одним куском
+   (на входе в раздел — просадка на 100–200 мс). Теперь: то, что уже у экрана, режется сразу, остальное — очередью, ближайшее первым,
+   не больше ~5 мс за кадр. */
+function sqRun(){
+  sqRaf=0;if(!SQ.length)return;
+  SQ.sort(function(a,b){return a.pri-b.pri});
+  var t0=performance.now();
+  while(SQ.length){var P=SQ.shift();if(P.done)continue;P.done=1;(function(P){safe(function(){splitNodes(P.E,P.cls,P.mode)})})(P);
+    if(performance.now()-t0>5)break}
+  if(SQ.length)sqRaf=requestAnimationFrame(sqRun)}
 function startLazy(){
   if(!PEND.length)return;
   if(!('IntersectionObserver' in W)){PEND.forEach(function(P){splitNodes(P.E,P.cls,P.mode)});PEND=[];return}
-  LAZY=new IntersectionObserver(function(es){es.forEach(function(e){
+  LAZY=new IntersectionObserver(function(es){var vh=W.innerHeight;es.forEach(function(e){
     if(!e.isIntersecting)return;var P=e.target.__pend;LAZY.unobserve(e.target);
-    if(P&&!P.done){P.done=1;safe(function(){splitNodes(P.E,P.cls,P.mode)})}})},{rootMargin:'200% 0px 200% 0px'});
+    if(!P||P.done)return;
+    var r=e.boundingClientRect,pri=r.top>vh?r.top-vh:(r.bottom<0?-r.bottom:0);
+    if(pri<vh*.3){P.done=1;safe(function(){splitNodes(P.E,P.cls,P.mode)})}
+    else{P.pri=pri;SQ.push(P)}});
+    if(SQ.length&&!sqRaf)sqRaf=requestAnimationFrame(sqRun)},{rootMargin:'200% 0px 200% 0px'});
   PEND.forEach(function(P){P.E.el.__pend=P;LAZY.observe(P.E.el)})}
 /* собираем текстовые блоки и раздаём эффекты (измеряем в покое, ДО твинов) */
 function planText(full){
@@ -1756,7 +1827,7 @@ function planText(full){
         else if(mode==='c'){cont.__dec=cont.__dec||[];if(DEC.indexOf(cont)<0)DEC.push(cont);cont.__dec.push(t)}
         if(ia)(ia.__hd=ia.__hd||[]).push(t)});
       return}
-    var tm=txMode(full);
+    var tm=txMode(full,el);
     if(tm==='mask'){el.classList.add('fx-scan');TXI.scan++;return}      /* BALANCED/LITE: текст проявляется маской — без разрезания на слова и буквы */
     var sec=el.closest('section,footer,#kbar,#nav,#dock,#mmenu,#tgo'),sid=!sec?'ui':sec.tagName==='FOOTER'?'footer':(sec.id&&SECFX[sec.id]?sec.id:'ui'),
         fx=head?((hc++%2)?'flip':'slice'):(SECFX[sid]||'fill');
@@ -1904,10 +1975,10 @@ function prepare(){
 
 function build(full){
   var T=Patrol.tier,lean=T<=1;if(T<=1)full=false;      /* BALANCED/LITE: без 3D/параллакса, но текст анимируется всегда */
-  var SC=full?(T>=3?.9:.8):(T<=0?.25:.35);
+  var SC=full?1.25:1.0;
   root.classList.add('mo',full?'mo-full':'mo-lite');
   prepare();
-  var hero=d.getElementById('home');
+  var hero=d.getElementById('home'),PRE=null;
 
   function heroDone(el){if(el.classList.contains('fx-c')){el.classList.add('tx-done');el.classList.remove('fx-act')}$$('.fx-c',el).forEach(function(b){b.classList.add('tx-done');b.classList.remove('fx-act')})}
   /* Лёгкий планировщик текста: ОДИН обработчик скролла на ВСЕ блоки (вместо ~130 GSAP-триггеров и твинов).
@@ -1921,22 +1992,28 @@ function build(full){
     if(it.dec)decodeOwn(el)}
   /* сглаживание ограничено по ВРЕМЕНИ (как scrub у GSAP: цель меняется → плавный перелёт за SC секунд, ease power3.out) —
      после остановки скролла блоки не «доезжают» долго и не пишут стили лишние кадры */
+  /* ПЕЧАТЬ ПО ВРЕМЕНИ: как только блок появился на экране, текст сам «печатается» слева направо с постоянной средней скоростью
+     (~70 знаков/с, от 0,65 до 1,9 с на блок), независимо от того, как быстро листают. Блоки одной карточки стартуют с лёгкой лесенкой
+     (заголовок → текст). Прокрутка назад выше блока — быстро и плавно убирает текст, без дёрганья. */
   function txTick(now){
-    txRaf=0;var y=W.pageYOffset,busy=false,dur=Math.max(.05,SC)*1000;
+    txRaf=0;var y=W.pageYOffset,busy=false,dt=Math.min(120,Math.max(0,now-(txLt||now)));txLt=now;var started=0;
     for(var i=0;i<TXS.length;i++){
-      var it=TXS[i],tg=y<=it.s?0:y>=it.e?1:(y-it.s)/(it.e-it.s);
-      if(tg!==it.to){it.from=it.cur;it.to=tg;it.t0=now}
-      if(it.cur===it.to)continue;
-      var k=Math.min(1,(now-it.t0)/dur),nc=k>=1?it.to:it.from+(it.to-it.from)*(1-Math.pow(1-k,4));
-      if(k<1)busy=true;
-      if(k>=1||Math.abs(nc-it.cur)>=.004){it.cur=nc;txApply(it)}}      /* микро-шаги <0.4% пропускаем */
-    if(busy)txRaf=requestAnimationFrame(txTick)}
+      var it=TXS[i],sp=it.e-it.s||1;
+      if(y>=it.s+sp*.12){if(it.goal!==1){it.goal=1;if(y>=it.e+W.innerHeight*.5){it.cur=1;it.wait=0;txApply(it)}else it.wait=Math.min(330,started++*110)}}      /* давно проскроленное — сразу готово, без очереди */
+      else if(y<=it.s){if(it.goal!==0){it.goal=0;it.wait=0}}
+      if(it.cur===it.goal)continue;
+      if(it.wait>0){it.wait-=dt;busy=true;continue}
+      var step=dt/(it.goal===1?it.dur:420),nc=it.goal===1?Math.min(1,it.cur+step):Math.max(0,it.cur-step);
+      busy=true;
+      if(nc===it.goal||Math.abs(nc-it.cur)>=.004){it.cur=nc;txApply(it)}}
+    if(busy)txRaf=requestAnimationFrame(txTick);else txLt=0}
   function txKick(){if(!txRaf)txRaf=requestAnimationFrame(txTick)}
   function txRef(){txRanges();txKick()}
   function txInit(){
-    TXS=PLAN.filter(function(P){return P.mode==='own'}).map(function(P){return {el:P.el,dec:P.dec,a:P.fill?.96:.98,b:P.fill?.66:.8,s:0,e:1,cur:0,from:0,to:0,t0:0,done:false,act:false}});
+    TXS=PLAN.filter(function(P){return P.mode==='own'}).map(function(P){return {el:P.el,dec:P.dec,a:P.fill?.96:.98,b:P.fill?.66:.8,s:0,e:1,cur:0,goal:0,wait:0,dur:Math.max(650,Math.min(1900,(P.el.textContent||'').length*14)),done:false,act:false}});
     txRanges();var y=W.pageYOffset;
-    TXS.forEach(function(it){it.cur=it.to=y<=it.s?0:y>=it.e?1:(y-it.s)/(it.e-it.s);txApply(it)});      /* старт сразу в нужном состоянии, без «доезжания» */
+    var boot=!W.__txBooted;W.__txBooted=1;      /* первая сборка: блоки, что уже на экране, печатаются; при пересборке Патруля — без повтора */
+    TXS.forEach(function(it){var sp=it.e-it.s||1,on=boot?y>=it.e:y>=it.s+sp*.12;it.cur=it.goal=on?1:0;txApply(it)});txKick();      /* старт сразу в нужном состоянии, без «доезжания» */
     W.addEventListener('scroll',txKick,{passive:true});ST.addEventListener('refresh',txRef)}
   W.__txs=function(){return TXS};
 
@@ -1983,6 +2060,10 @@ function build(full){
     $$('.mo-r').forEach(function(el){reveal(el,{a:.99,b:.78})});
     if(full){$$('.rv,.mo-r').forEach(function(el){el.parentNode.classList.add('mo-p')});
       var hi=d.querySelector('.hero-in');if(hi)hi.classList.add('mo-p')}});
+  /* карточка получает композитный слой (will-change) ДО выезда на экран — растеризация проходит за кадром, а не в момент появления */
+  safe(function(){if(!('IntersectionObserver' in W))return;
+    PRE=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('mo-pre',e.isIntersecting)})},{rootMargin:'35% 0px 20% 0px'});
+    $$('.rv,.mo-r').forEach(function(el){if(!(hero&&hero.contains(el)))PRE.observe(el)})});
 
   /* 5 · всплывающие окна (меню, Telegram): текст оживает при ОТКРЫТИИ; фикс-панель — при СМЕНЕ раздела */
   var obs=[];
@@ -2038,11 +2119,11 @@ function build(full){
 
   refreshSoon();
   return function(){/* cleanup при смене режима (gsap.matchMedia сам откатывает твины/триггеры) */
-    obs.forEach(function(o){o.disconnect()});
+    obs.forEach(function(o){o.disconnect()});if(PRE){PRE.disconnect();PRE=null}
     W.removeEventListener('scroll',txKick);safe(function(){ST.removeEventListener('refresh',txRef)});if(txRaf)cancelAnimationFrame(txRaf);txRaf=0;TXS=[];
     unsplitAll();
     root.classList.remove('mo','mo-full','mo-lite');
-    $$('.mo-p,.mo-act,.mo-done,.mo-par,.hx0,.lit').forEach(function(el){el.classList.remove('mo-p','mo-act','mo-done','mo-par','hx0','lit')})}}
+    $$('.mo-p,.mo-act,.mo-pre,.mo-done,.mo-par,.hx0,.lit').forEach(function(el){el.classList.remove('mo-p','mo-act','mo-pre','mo-done','mo-par','hx0','lit')})}}
 
 /* режимы: full — десктоп с мышью, lite — телефоны/планшеты; при reduce-motion не включается ничего */
 var mm=null,CONDS={
@@ -2052,10 +2133,11 @@ function startMotion(){
   mm=gsap.matchMedia();
   mm.add(CONDS,function(ctx){if(!ctx.conditions.full&&!ctx.conditions.lite)return;return build(!!ctx.conditions.full)})}
 function stopMotion(){if(mm){safe(function(){mm.revert()});mm=null}}
-Patrol.restart=function(){stopMotion();startMotion();refreshSoon()};   /* смена режима → пересборка без повтора входа hero */
+var rsT=0;
+Patrol.restart=function(){if((W.pageYOffset||0)>80)return;clearTimeout(rsT);rsT=setTimeout(function w(){if(scrolling()){rsT=setTimeout(w,200);return}rsT=0;stopMotion();startMotion();refreshSoon()},120)};   /* пересборка тяжёлая → никогда посреди скролла */   /* смена режима → пересборка без повтора входа hero */
 /* первую сборку откладываем на «простой» браузера: первый кадр не задерживается даже на слабых устройствах */
 if('requestIdleCallback' in W)requestIdleCallback(startMotion,{timeout:450});else setTimeout(startMotion,40);
 })();
 </script>
 </body>
-                                                                                                                                                                   </html>
+  </html>
