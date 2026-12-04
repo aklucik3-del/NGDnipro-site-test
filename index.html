@@ -922,6 +922,27 @@ html.pt-0 .glass::before{display:none}
 .ti.in .dot::after{animation:dpr 2.6s ease-out infinite}
 @keyframes dpr{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.4);opacity:0}}
 .off .ti .dot::after{animation-play-state:paused}
+/* ═══ 3D-КРИСТАЛЛ: полный вид на всех устройствах + лёгкая отрисовка ═══ */
+/* грани: заливка/кромка/свечение — отдельные слои; подсветка меняет только opacity слоя заливки */
+.g3d-f svg,.g3d-f .ff{position:absolute;left:0;top:0;width:100%;height:100%}
+.g3d-f .ff{opacity:.2}
+.g3d-f .fl{fill:var(--fc);fill-opacity:1;stroke:none}
+.g3d-f .fe{fill:none;stroke:rgba(214,246,255,.92);stroke-width:1.2}
+/* искры и ореол — всегда (раньше только на самом мощном уровне) */
+.g3d-s.hi{display:block}
+.g3d::before{content:'';position:absolute;inset:4%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(139,233,255,.17),rgba(165,139,255,.1) 42%,transparent 68%)}
+/* кольца вокруг кристалла: каждый слой — свой svg, вращение/пульс идут на GPU */
+.orb .mg{position:absolute;inset:-9%;width:118%;height:118%;pointer-events:none}
+.orb .mg>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;transform-origin:50% 50%!important}
+.orb .mg>.pr{transform-box:view-box}
+.ultra .mg>.r1{animation:spin 22s linear infinite!important}
+.ultra .mg>.r2{animation:spin 14s linear infinite reverse!important}
+.ultra .mg>.flake{animation:spin 60s linear infinite!important}
+.ultra .mg .dr{animation:draw 6s ease-in-out infinite alternate!important}
+.ultra .mg>.pr{animation-name:prg!important;animation-duration:4s!important;animation-iteration-count:infinite!important;animation-timing-function:ease-out!important}
+/* внешнее кольцо: drop-shadow на вращающемся слое пересчитывался каждый кадр → статичное свечение на самом .orb */
+.orb::before{filter:none}
+.orb{border-radius:50%;box-shadow:0 0 24px rgba(139,233,255,.38),inset 0 0 22px rgba(139,233,255,.1)}
 </style>
 </head>
 <body>
@@ -977,12 +998,12 @@ html.pt-0 .glass::before{display:none}
   <div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 100C240 40 480 160 720 100S1200 40 1440 100V200H0Z" fill="none" stroke="rgba(139,233,255,.5)" stroke-width="1.5"/></svg><svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 120C240 170 480 70 720 120S1200 170 1440 120V200H0Z" fill="none" stroke="rgba(255,216,138,.4)" stroke-width="1.5"/></svg></div>
   <div class="sh" aria-hidden="true"><i></i></div>
   <aside class="hero-side rv">
-    <div class="orb" aria-hidden="true"><svg class="mg" viewBox="0 0 400 400" aria-hidden="true">
-      <circle class="pr" cx="200" cy="200" r="120" fill="none" stroke="#8be9ff" stroke-width="1.5"/><circle class="pr" style="animation-delay:1.3s" cx="200" cy="200" r="120" fill="none" stroke="#a58bff" stroke-width="1.5"/><circle class="pr" style="animation-delay:2.6s" cx="200" cy="200" r="120" fill="none" stroke="#ffd88a" stroke-width="1.5"/>
-      <g class="r1"><circle cx="200" cy="200" r="188" fill="none" stroke="rgba(139,233,255,.4)" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="200" cy="12" r="5" fill="#8be9ff"/><circle cx="200" cy="388" r="3" fill="#fff"/></g>
-      <g class="r2"><circle cx="200" cy="200" r="158" fill="none" stroke="rgba(165,139,255,.35)" stroke-dasharray="40 14"/><circle cx="358" cy="200" r="4.5" fill="#ffd88a"/><circle cx="42" cy="200" r="3.5" fill="#a58bff"/></g>
-      <g class="flake" fill="none" stroke="#cfeeff" stroke-width="1.6" stroke-linecap="round"><g transform="rotate(0 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g><g transform="rotate(60 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g><g transform="rotate(120 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g><g transform="rotate(180 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g><g transform="rotate(240 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g><g transform="rotate(300 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g></g>
-    </svg><i class="fa-solid fa-cross"></i></div>
+    <div class="orb" aria-hidden="true"><div class="mg" aria-hidden="true">
+      <svg class="pr" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="120" fill="none" stroke="#8be9ff" stroke-width="1.5"/></svg><svg class="pr" style="animation-delay:1.3s" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="120" fill="none" stroke="#a58bff" stroke-width="1.5"/></svg><svg class="pr" style="animation-delay:2.6s" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="120" fill="none" stroke="#ffd88a" stroke-width="1.5"/></svg>
+      <svg class="r1" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="188" fill="none" stroke="rgba(139,233,255,.4)" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="200" cy="12" r="5" fill="#8be9ff"/><circle cx="200" cy="388" r="3" fill="#fff"/></svg>
+      <svg class="r2" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="158" fill="none" stroke="rgba(165,139,255,.35)" stroke-dasharray="40 14"/><circle cx="358" cy="200" r="4.5" fill="#ffd88a"/><circle cx="42" cy="200" r="3.5" fill="#a58bff"/></svg>
+      <svg class="flake" viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="#cfeeff" stroke-width="1.6" stroke-linecap="round"><g transform="rotate(0 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g><g transform="rotate(60 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g><g transform="rotate(120 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g><g transform="rotate(180 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g><g transform="rotate(240 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g><g transform="rotate(300 200 200)"><path class="dr" pathLength="1" d="M200 200V92M200 128l-17-15M200 128l17-15M200 152l-12-11M200 152l12-11"/></g></svg>
+    </div><i class="fa-solid fa-cross"></i></div>
     <div class="glass hcard"><div class="lbl" id="hcLbl">Найближче служіння</div><h3 id="hcName">—</h3><div class="hc-time" id="hcTime">00:00:00</div></div>
   </aside>
 </section>
@@ -2054,9 +2075,9 @@ function Crystal(orb){
   /* октаэдр: 8 граней-треугольников */
   [[1,-1,1],[-1,-1,1],[1,-1,-1],[-1,-1,-1],[1,1,1],[-1,1,1],[1,1,-1],[-1,1,-1]].forEach(function(f){
     var el=d.createElement('div');el.className='g3d-f';
-    el.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="gw" points="50,0 100,100 0,100"/><polygon class="fl" points="50,0 100,100 0,100"/></svg>';
+    el.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="gw" points="50,0 100,100 0,100"/></svg><div class="ff"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="fl" points="50,0 100,100 0,100"/></svg></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="fe" points="50,0 100,100 0,100"/></svg>';
     el.style.setProperty('--fc',cols[f[1]<0?(f[0]>0?0:1):2]);
-    o.appendChild(el);faces.push({el:el,f:f,n:[f[0]*s3,f[1]*s3,f[2]*s3]})});
+    o.appendChild(el);faces.push({el:el,ff:el.querySelector('.ff'),f:f,n:[f[0]*s3,f[1]*s3,f[2]*s3]})});
   /* три гироскопических кольца */
   [['rotateX(90deg)','#8be9ff','rgba(139,233,255,.55)',6,'22s',0],['rotateY(90deg)','#a58bff','rgba(165,139,255,.5)',15,'30s',1],['rotateX(58deg) rotateY(38deg)','#ffd88a','rgba(255,216,138,.45)',24,'38s',0]].forEach(function(r){
     var e=d.createElement('div');e.className='g3d-r';
@@ -2088,7 +2109,7 @@ function Crystal(orb){
     t=y*Math.cos(a)-z*Math.sin(a);z=y*Math.sin(a)+z*Math.cos(a);y=t;             /* Rx */
     return [x,y,z]}
   function shade(rx,ry,rz){faces.forEach(function(F){var n=rot(F.n,rx*D,ry*D,rz*D),dl=n[0]*L[0]+n[1]*L[1]+n[2]*L[2],
-    a=.07+.48*Math.max(0,dl)+(n[2]>0?.06:0);F.el.style.setProperty('--a',Math.min(.6,a).toFixed(3))})}
+    a=.07+.48*Math.max(0,dl)+(n[2]>0?.06:0);F.ff.style.opacity=Math.min(.6,a).toFixed(3)})}
   function apply(sh){var rx=S.rx+S.gps*40,ry=S.ry+S.gps*260,rz=S.rz+S.gps*35;
     o.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg)';
     g.style.scale=(1+S.gps*.14).toFixed(3);if(sh!==false)shade(rx,ry,rz)}
@@ -2100,7 +2121,7 @@ function Crystal(orb){
       S.ry+=S.wy*dt;S.rx+=S.wx*dt;
       var k=1-Math.exp(-dt*1.4);S.wy+=(12-S.wy)*k;S.wx+=(0-S.wx)*k*2;
       var T=-14+Math.sin(t/2600)*8,df=(((T-S.rx)%360)+540)%360-180;S.rx+=df*(1-Math.exp(-dt*.7))}
-    S.n=(S.n||0)+1;apply(S.drag||S.n%3===0)}      /* физика и поворот — каждый кадр; подсветка граней (8 записей стилей) — каждый 3-й */
+    apply(true)}      /* физика и поворот — каждый кадр; подсветка граней (8 записей стилей) — каждый 3-й */
   function kick(){if(!S.raf&&S.vis&&!d.hidden){S.lt=performance.now();S.raf=requestAnimationFrame(frame)}}
   function down(e){if(e.pointerType==='mouse'&&e.button!==0)return;S.drag=true;S.lx=e.clientX;S.ly=e.clientY;S.lt=performance.now();S.wx=S.wy=0;g.classList.add('drag');
     try{g.setPointerCapture(e.pointerId)}catch(_){}kick()}
@@ -2294,4 +2315,4 @@ setTimeout(go,3500);
 })();
 </script>
 </body>
-                      </html>
+  </html>
