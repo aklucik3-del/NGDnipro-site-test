@@ -902,6 +902,26 @@ html.pt-0 .glass::before{display:none}
   .glass{box-shadow:0 12px 24px rgba(0,0,0,.3),inset 0 0 0 1px rgba(139,233,255,.16),inset 0 1px 0 rgba(200,235,255,.16)}
   .glass.rv :is(li,.lbl,.sub,small,blockquote,.q,.who,.ts,.when,.cd-l){transition:none!important;opacity:1!important;translate:none!important}
 }
+/* ═══ ПРОВИСАНИЯ ПРИ СКРОЛЛЕ: тяжёлые приёмы заменены лёгкими аналогами (вид тот же) ═══ */
+/* 1) Аврора: filter:blur(34px) на трёх больших движущихся слоях пересчитывался GPU каждый кадр → мягкие радиальные градиенты без filter */
+.au{filter:none;border-radius:0;opacity:.7}
+.au.a1{background:radial-gradient(ellipse 40% 50% at 32% 50%,rgba(139,233,255,.3),transparent 72%),radial-gradient(ellipse 40% 50% at 68% 50%,rgba(77,124,255,.28),transparent 72%)}
+.au.a2{background:radial-gradient(ellipse 40% 50% at 32% 50%,rgba(165,139,255,.28),transparent 72%),radial-gradient(ellipse 40% 50% at 68% 50%,rgba(139,233,255,.2),transparent 72%)}
+.au.a3{background:radial-gradient(ellipse 40% 50% at 32% 50%,rgba(255,216,138,.14),transparent 72%),radial-gradient(ellipse 40% 50% at 68% 50%,rgba(139,233,255,.18),transparent 72%)}
+.blob{translate:none}
+/* 2) Линия таймлайна: height менялась на каждый кадр скролла (layout + перерисовка тени) → scaleY на GPU */
+.tl .fill{height:100%;transform:scaleY(var(--tp,0));transform-origin:50% 0;will-change:transform}
+/* 3) Логотип в фиксированной панели: пульс box-shadow перерисовывал панель постоянно → пульс прозрачности слоя */
+.logo i{animation:none;position:relative}
+.logo i::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 26px rgba(139,233,255,.85),0 0 40px rgba(77,124,255,.5);opacity:0;pointer-events:none;animation:lgo 3.6s ease-in-out infinite alternate}
+@keyframes lgo{to{opacity:1}}
+.off .logo i::after{animation-play-state:paused}
+/* 4) Точки истории: пульс box-shadow → расширяющееся кольцо (transform + opacity) */
+.ti.in .dot{animation:none}
+.ti .dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:3px solid rgba(255,216,138,.55);opacity:0;pointer-events:none}
+.ti.in .dot::after{animation:dpr 2.6s ease-out infinite}
+@keyframes dpr{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.off .ti .dot::after{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -1353,7 +1373,7 @@ else if(fill)fill.style.setProperty('--tp',1);
 var bgEl=d.querySelector('.bg'),tt=d.getElementById('toTop'),tf=tt&&tt.querySelector('.tf'),tk=0,sMax=0;
 function rS(){sMax=d.documentElement.scrollHeight-innerHeight;mTl()}rS();
 if('ResizeObserver' in window)new ResizeObserver(rS).observe(d.body);addEventListener('resize',rS);addEventListener('load',rS);
-function sc(){tk=0;var y=scrollY,m=sMax;if(bgEl)bgEl.style.setProperty('--sy',y);if(tt){tt.classList.toggle('show',y>600);tf.style.strokeDashoffset=(1-(m>0?Math.min(1,y/m):0)).toFixed(3)}}
+function sc(){tk=0;var y=scrollY,m=sMax;if(tt){tt.classList.toggle('show',y>600);tf.style.strokeDashoffset=(1-(m>0?Math.min(1,y/m):0)).toFixed(3)}}
 addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(sc)}},{passive:true});sc();
 if(tt)tt.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
 /* click ripples */
@@ -2274,4 +2294,4 @@ setTimeout(go,3500);
 })();
 </script>
 </body>
-                                                                                                                                                                                                                                                                                                                                </html>
+                      </html>
