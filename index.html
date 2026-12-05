@@ -777,9 +777,9 @@ html.mo-full .xs{transform:skewY(calc(var(--sv,0)*-.55deg));
 /* ═══════════ ПАТРУЛЬ: уровни качества (html.pt-3 ULTRA · pt-2 HIGH · pt-1 BALANCED · pt-0 LITE) ═══════════ */
 /* BALANCED и ниже: без дорогого «стекла» (backdrop-filter), без тяжёлых теней текста и свечения */
 html:is(.pt-0,.pt-1) :is(.kbar,.nav,.dock,.mmenu,.tgo){-webkit-backdrop-filter:none;backdrop-filter:none}
-html:is(.pt-0,.pt-1) :is(.nav,.nav.scrolled){background:rgba(6,16,40,.94)}
-html:is(.pt-0,.pt-1) .kbar{background:rgba(3,9,23,.96)}
-html:is(.pt-0,.pt-1) .dock{background:rgba(6,16,40,.96)}
+
+html:is(.pt-0,.pt-1) .kbar{background:rgba(3,9,23,.94)}
+
 html:is(.pt-0,.pt-1) :is(.mq-t span,.hero h1 .ln,.sec-head h2){text-shadow:none}
 html:is(.pt-0,.pt-1) .orb::before{filter:none}
 /* LITE: ещё легче */
@@ -835,14 +835,15 @@ html.mo-lite .fx-act.fx-slice .twt{display:none!important}
 /* ═══ ПРОИЗВОДИТЕЛЬНОСТЬ: те же визуальные слои, но без дорогих эффектов ═══ */
 /* Стекло панелей: backdrop-filter удалён, глубина — слоями градиента + светлая кромка + внутренний блик */
 .kbar{background:linear-gradient(180deg,rgba(14,32,74,.96),rgba(3,9,23,.97));box-shadow:inset 0 -1px 0 rgba(139,233,255,.08)}
-.nav,.nav.scrolled{background:linear-gradient(160deg,rgba(24,50,108,.9),rgba(6,16,40,.95));box-shadow:0 8px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(200,235,255,.14),inset 0 0 0 1px rgba(139,233,255,.05)}
-.dock{background:linear-gradient(160deg,rgba(24,50,108,.94),rgba(6,16,40,.97));box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(200,235,255,.14)}
-.mmenu{background:radial-gradient(90% 50% at 50% 0,rgba(77,124,255,.16),transparent 70%),rgba(3,9,23,.94)}
-.tgo{background:radial-gradient(circle at 50% 22%,rgba(77,124,255,.24),transparent 55%),rgba(3,8,24,.96)}
+.nav{background:rgba(6,16,40,.9);box-shadow:0 10px 40px rgba(0,0,0,.4),0 0 30px rgba(77,124,255,.12)}
+.nav.scrolled{background:rgba(5,12,32,.95);box-shadow:0 12px 44px rgba(0,0,0,.55),0 0 34px rgba(139,233,255,.16)}
+.mmenu{background:rgba(3,9,23,.94)}
+.tgo{background:rgba(3,8,24,.96)}
 /* Карточка: матовое стекло = слои градиента + блик сверху; градиентная рамка без mask-composite (маска на каждой карточке грузила растеризацию) */
 .glass{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,0) 38%),linear-gradient(160deg,rgba(18,40,92,.62),rgba(7,16,40,.8));
-  box-shadow:0 14px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(200,235,255,.16),inset 0 0 22px rgba(139,233,255,.04)}
-@media(hover:hover) and (pointer:fine){.glass:hover{box-shadow:0 20px 38px rgba(0,0,0,.4),0 0 30px rgba(77,124,255,.24),inset 0 1px 0 rgba(200,235,255,.2)}}
+  box-shadow:0 14px 28px rgba(0,0,0,.32),inset 1px 1px 0 rgba(139,233,255,.3),inset -1px -1px 0 rgba(165,139,255,.24),inset 0 1px 0 rgba(200,235,255,.14),inset 0 0 22px rgba(139,233,255,.04)}
+.glass::before{display:none}
+@media(hover:hover) and (pointer:fine){.glass:hover{box-shadow:0 20px 38px rgba(0,0,0,.4),0 0 30px rgba(77,124,255,.24),inset 1px 1px 0 rgba(139,233,255,.6),inset -1px -1px 0 rgba(165,139,255,.5),inset 0 1px 0 rgba(200,235,255,.2)}}
 /* Фоновый слой: отдельный лёгкий композитный слой, статичный фон на сенсорных */
 .bg,#snow{transform:translateZ(0);contain:strict}
 @media(pointer:coarse){.bg .grid{-webkit-mask-image:none;mask-image:none;opacity:.6;translate:none!important;scale:none!important}
@@ -944,6 +945,14 @@ html.pt-0 .orb{box-shadow:none}
 /* внешнее кольцо: drop-shadow на вращающемся слое пересчитывался каждый кадр → статичное свечение на самом .orb */
 .orb::before{filter:none}
 .orb{border-radius:50%;box-shadow:0 0 24px rgba(139,233,255,.38),inset 0 0 22px rgba(139,233,255,.1)}
+/* лента: клип неподвижный, скос — у внутреннего слоя (вид тот же, без отдельной поверхности клипа каждый кадр) */
+.mq{transform:none}
+.mq-sk{transform:skewX(var(--sk,0deg));transform-origin:50% 50%}
+html{background:#030917}
+/* Панели меню: один тёмный цвет на любом уровне качества (раньше цвет менялся вместе с уровнем Патруля) */
+.nav{background:rgba(6,16,40,.94)}
+.nav.scrolled{background:rgba(5,12,32,.96)}
+.dock{background:rgba(5,12,30,.97);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 30px rgba(77,124,255,.18)}
 </style>
 </head>
 <body>
@@ -1009,7 +1018,7 @@ html.pt-0 .orb{box-shadow:none}
   </aside>
 </section>
 
-<div class="mq" aria-hidden="true"><div class="mq-row"><div class="mq-t"><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span></div></div><div class="mq-row r"><div class="mq-t o"><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span></div></div></div>
+<div class="mq" aria-hidden="true"><div class="mq-sk"><div class="mq-row"><div class="mq-t"><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span></div></div><div class="mq-row r"><div class="mq-t o"><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span><span>Віра</span><span>Любов</span><span>Надія</span><span>Зміни</span></div></div></div></div>
 
 <section id="about">
   <div class="wrap about">
@@ -2316,4 +2325,4 @@ setTimeout(go,3500);
 })();
 </script>
 </body>
-        </html>
+                                                                                                                          </html>
